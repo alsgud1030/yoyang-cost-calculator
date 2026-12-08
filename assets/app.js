@@ -797,6 +797,7 @@
   load();
   paint();
   stamp();
+  fillSido(sidoSel, '시·도 선택');
   fillSigungu(sigunguSel, '');
   refreshFinderLinks();
   initAds();

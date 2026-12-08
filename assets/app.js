@@ -1,12 +1,11 @@
 /* ============================================================================
    요양원 비용 계산기 2026 — app.js
-   외부 라이브러리 없음. 파일 하나로 계산·지역찾기·상담폼이 모두 동작합니다.
+   외부 라이브러리 없음. 파일 하나로 계산·지역찾기가 모두 동작합니다.
 
    ┌──────────────────────────────────────────────────────────────────────┐
-   │  배포 전에 아래 CONFIG 값 3개만 채우면 됩니다.                        │
-   │   1) SUBMIT_ENDPOINT  : 상담 신청을 받을 주소 (Formspree/Apps Script 등)│
-   │   2) ADSENSE_CLIENT   : 애드센스 승인 후 ca-pub-... (없으면 광고 자리만)│
-   │   3) CONSULT_PHONE    : 전화 상담 번호 (없으면 전화 버튼 숨김)          │
+   │  배포 전에 아래 CONFIG 값 2개만 채우면 됩니다.                        │
+   │   1) ADSENSE_CLIENT   : 애드센스 승인 후 ca-pub-... (없으면 광고 자리만)│
+   │   2) REVERSE_GEOCODE_URL : 현재 위치 → 지역명 변환 (비우면 지도 링크만) │
    └──────────────────────────────────────────────────────────────────────┘
    ========================================================================= */
 (function () {
@@ -14,23 +13,7 @@
 
   /* ======================= 1. 설정 (CONFIG) ======================= */
   var CONFIG = {
-    /* ------------------------------------------------------------------
-       [1] 상담 신청 수신 주소
-       ------------------------------------------------------------------
-       · Formspree(가장 쉬움, 무료 50건/월)
-           https://formspree.io/f/xxxxxxxx   → SUBMIT_FORMAT: 'json'
-       · Google Apps Script 웹앱 (스프레드시트에 쌓기)
-           배포 → 웹앱 → 액세스: 모든 사용자
-           https://script.google.com/macros/s/AKfycb.../exec
-           → SUBMIT_FORMAT: 'no-cors'  (Apps Script는 CORS 응답을 주지 않음)
-       · 자체 백엔드 / Netlify Function / Cloudflare Worker
-           https://api.mysite.kr/consult   → SUBMIT_FORMAT: 'json'
-       · 비워 두면 전송하지 않고 "수신 주소 미설정" 안내를 표시합니다.
-       ------------------------------------------------------------------ */
-    SUBMIT_ENDPOINT: '',
-    SUBMIT_FORMAT: 'json',          // 'json' | 'form' | 'no-cors'
-
-    /* [2] 구글 애드센스 — 승인 후 값 입력 */
+    /* [1] 구글 애드센스 — 승인 후 값 입력 */
     ADSENSE_CLIENT: '',             // 예: 'ca-pub-1234567890123456'
     ADSENSE_SLOTS: {                // 광고 단위 ID (숫자 10자리)
       top: '',
@@ -40,16 +23,12 @@
     },
     SHOW_AD_PLACEHOLDER: true,      // 광고 미설정 시 점선 자리 표시
 
-    /* [3] 전화 상담 번호 — 없으면 '' (숫자만, 예: '16000000') */
-    CONSULT_PHONE: '',
-
-    /* [4] 현재 위치 → 지역명 변환(역지오코딩) 서비스.
+    /* [2] 현재 위치 → 지역명 변환(역지오코딩) 서비스.
            좌표를 외부로 보내지 않으려면 '' 로 두세요. (그때는 지도 링크만 제공) */
     REVERSE_GEOCODE_URL: 'https://api.bigdatacloud.net/data/reverse-geocode-client',
 
-    /* [5] 표기용 */
-    SITE_NAME: '요양원 비용 계산기 2026',
-    PRIVACY_VERSION: '2026-12-08'
+    /* [3] 표기용 */
+    SITE_NAME: '요양원 비용 계산기 2026'
   };
 
   /* ======================= 2. 전국 시·도 / 시·군·구 =======================
@@ -218,7 +197,6 @@
     } catch (e) { return false; }
   }
 
-  function onlyDigits(s) { return String(s).replace(/\D/g, ''); }
 
   /* ======================= 6. 계산기 렌더 ======================= */
   var lastTotal = -1;
@@ -344,7 +322,6 @@
 
     lastRendered = r;
     if (summaryOpen) $('summaryText').textContent = summaryText();
-    updateConsultEstimate(r);
     save();
   }
 
@@ -767,10 +744,7 @@
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   });
 
-  /* ======================= 10. 상담 신청 ======================= */
-  var consultModal = $('consult');
-  var consultForm = $('consultForm');
-  var consultState = { grade: '', when: 0 };
+  /* ======================= 10. 모달 (등급 체크) ======================= */
   var lastFocus = null;
 
   function openModal(el) {
@@ -786,261 +760,15 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll('[data-open-consult]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      resetConsultForm();
-      updateConsultEstimate(lastRendered);
-      openModal(consultModal);
-    });
-  });
-  $('closeConsult').addEventListener('click', function () { closeModal(consultModal); });
-  $('openCheck').addEventListener('click', function () { openModal($('sheet')); });
-  $('closeSheet').addEventListener('click', function () { closeModal($('sheet')); });
-  $('consultDone').addEventListener('click', function () { closeModal(consultModal); });
+  var sheetModal = $('sheet');
+  $('openCheck').addEventListener('click', function () { openModal(sheetModal); });
+  $('closeSheet').addEventListener('click', function () { closeModal(sheetModal); });
 
-  [consultModal, $('sheet')].forEach(function (m) {
-    m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
-  });
+  sheetModal.addEventListener('click', function (e) { if (e.target === sheetModal) closeModal(sheetModal); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var open = document.querySelector('.modal.open');
     if (open) closeModal(open);
-  });
-
-  /* 상담 폼 지역 선택 */
-  fillSido($('cSido'), '시·도 선택');
-  fillSido(sidoSel, '시·도 선택');
-  $('cSido').addEventListener('change', function () {
-    fillSigungu($('cSigungu'), $('cSido').value);
-    if ($('cSido').value !== '') hideErr('errSido');
-  });
-  $('cSigungu').addEventListener('change', function () {
-    /* 상담 폼에서 지역을 고르면 계산기 옆 '찾기' 탭도 같이 맞춰 둡니다 */
-    if ($('cSido').value !== '') {
-      sidoSel.value = $('cSido').value;
-      fillSigungu(sigunguSel, $('cSido').value);
-      if ($('cSigungu').value) sigunguSel.value = $('cSigungu').value;
-      refreshFinderLinks();
-    }
-  });
-
-  /* 등급·시기 칩 */
-  document.querySelectorAll('[data-ck]').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var k = chip.getAttribute('data-ck'), v = chip.getAttribute('data-cv');
-      document.querySelectorAll('[data-ck="' + k + '"]').forEach(function (c) {
-        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-      });
-      consultState[k] = v;
-      hideErr(k === 'grade' ? 'errGrade' : 'errWhen');
-    });
-  });
-
-  function updateConsultEstimate(r) {
-    var box = $('consultEstimate');
-    if (!box) return;
-    if (!r) {
-      box.textContent = '계산 결과가 아직 없습니다. 계산기에서 조건을 고르면 함께 전달됩니다.';
-      return;
-    }
-    var s = state;
-    box.innerHTML = '함께 전달될 계산 결과 · <b>' + won(r.total) + '</b> /월 (' +
-      esc(TYPE_NAME[s.type]) + ' · ' + esc(GRADE_NAME[s.grade]) + ' · ' +
-      (s.copay === 'normal' ? '일반' : s.copay === 'free' ? '기초수급' : s.copay === 'r40' ? '40% 감경' : '60% 감경') +
-      ' ' + Math.round(r.pct * 100) + '% · ' + s.days + '일, 비급여 포함)';
-  }
-
-  function showErr(id, msg) {
-    var el = $(id);
-    if (el) { el.textContent = msg; el.style.minHeight = '16px'; }
-  }
-  function hideErr(id) {
-    var el = $(id);
-    if (el) { el.textContent = ''; el.style.minHeight = '0'; }
-  }
-  function markInvalid(el, bad) {
-    if (el) el.setAttribute('aria-invalid', bad ? 'true' : 'false');
-  }
-
-  function formatPhone(v) {
-    var d = onlyDigits(v).slice(0, 11);
-    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
-    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
-    if (d.length === 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
-    return d;
-  }
-  $('cPhone').addEventListener('blur', function () {
-    if (onlyDigits(this.value).length >= 9) this.value = formatPhone(this.value);
-  });
-
-  function resetConsultForm() {
-    consultForm.reset();
-    consultState = { grade: '', when: 0 };
-    document.querySelectorAll('[data-ck]').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-    ['errName', 'errPhone', 'errSido', 'errGrade', 'errWhen', 'errConsent'].forEach(hideErr);
-    ['cName', 'cPhone', 'cSido', 'cConsent'].forEach(function (id) { markInvalid($(id), false); });
-    consultForm.hidden = false;
-    $('consultResult').hidden = true;
-    var btn = $('cSubmit');
-    btn.disabled = false;
-    btn.textContent = '무료 상담 신청하기';
-  }
-
-  function validateConsult() {
-    var ok = true;
-    var name = $('cName').value.trim();
-    if (name.length < 2 || name.length > 20 || /\d/.test(name)) {
-      showErr('errName', '이름을 2자 이상 입력해 주세요.'); markInvalid($('cName'), true); ok = false;
-    } else { hideErr('errName'); markInvalid($('cName'), false); }
-
-    var digits = onlyDigits($('cPhone').value);
-    if (digits.length < 9 || digits.length > 11) {
-      showErr('errPhone', '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)'); markInvalid($('cPhone'), true); ok = false;
-    } else { hideErr('errPhone'); markInvalid($('cPhone'), false); }
-
-    if (!$('cSido').value) {
-      showErr('errSido', '희망 지역의 시·도를 골라 주세요.'); markInvalid($('cSido'), true); ok = false;
-    } else { hideErr('errSido'); markInvalid($('cSido'), false); }
-
-    if (!consultState.grade) { showErr('errGrade', '어르신 등급을 골라 주세요. 모르시면 「잘 모름」을 선택하세요.'); ok = false; }
-    if (!consultState.when) { showErr('errWhen', '희망 입소 시기를 골라 주세요.'); ok = false; }
-
-    if (!$('cConsent').checked) {
-      showErr('errConsent', '개인정보 수집·이용 동의가 필요합니다.'); markInvalid($('cConsent'), true); ok = false;
-    } else { hideErr('errConsent'); markInvalid($('cConsent'), false); }
-
-    if (!ok) {
-      var first = consultForm.querySelector('[aria-invalid="true"]') ||
-        consultForm.querySelector('.err:not(:empty)');
-      if (first && first.focus) first.focus({ preventScroll: false });
-    }
-    return ok;
-  }
-
-  function consultPayload() {
-    var sidoIdx = $('cSido').value;
-    var r = REGIONS[Number(sidoIdx)] || { name: '', short: '' };
-    var sigungu = $('cSigungu').value;
-    var gradeMap = { '1': '1등급', '2': '2등급', '3': '3등급', '4': '4등급', '5': '5등급', cog: '인지지원등급', none: '등급 없음', unknown: '잘 모름' };
-    var whenMap = { asap: '가능한 빨리', m1: '1개월 이내', m3: '1~3개월', later: '3개월 이후', undecided: '미정' };
-    var est = lastRendered ? {
-      monthlyTotal: lastRendered.total,
-      facilityType: TYPE_NAME[state.type],
-      grade: GRADE_NAME[state.grade],
-      copay: state.copay,
-      days: state.days,
-      nonCovered: lastRendered.nonCovered
-    } : null;
-
-    return {
-      type: 'yoyang_consult',
-      name: $('cName').value.trim(),
-      phone: formatPhone($('cPhone').value),
-      region: { sido: r.name, sigungu: sigungu || '전체' },
-      grade: gradeMap[consultState.grade] || '',
-      moveIn: whenMap[consultState.when] || '',
-      memo: $('cMemo').value.trim(),
-      estimate: est,
-      page: location.href,
-      submittedAt: new Date().toISOString(),
-      consent: {
-        agreed: true,
-        version: CONFIG.PRIVACY_VERSION,
-        scope: '수집·이용 및 제휴 요양기관 제공'
-      },
-      company: $('cCompany').value  /* 허니팟: 값이 있으면 스팸 */
-    };
-  }
-
-  function renderConsultResult(payload) {
-    $('consultResultMsg').textContent = '담당자가 영업일 기준 1일 이내에 ' + payload.phone + '로 연락드립니다.';
-    $('consultRecap').innerHTML =
-      '<div><span class="k">보호자</span><b>' + esc(payload.name) + '</b></div>' +
-      '<div><span class="k">연락처</span>' + esc(payload.phone) + '</div>' +
-      '<div><span class="k">희망 지역</span>' + esc(payload.region.sido + ' ' + payload.region.sigungu) + '</div>' +
-      '<div><span class="k">등급</span>' + esc(payload.grade) + '</div>' +
-      '<div><span class="k">입소 시기</span>' + esc(payload.moveIn) + '</div>' +
-      (payload.estimate ? '<div><span class="k">계산 결과</span>월 ' + won(payload.estimate.monthlyTotal) + ' (비급여 포함)</div>' : '');
-    consultForm.hidden = true;
-    $('consultResult').hidden = false;
-    $('consultResult').scrollIntoView({ block: 'nearest' });
-  }
-
-  function consultFail(msg) {
-    var btn = $('cSubmit');
-    btn.disabled = false;
-    btn.textContent = '다시 신청하기';
-    $('consultDis').innerHTML = '<b>' + esc(msg) + '</b><br>잠시 후 다시 시도하시거나' +
-      (CONFIG.CONSULT_PHONE ? ' <a href="tel:' + CONFIG.CONSULT_PHONE + '">전화(' + CONFIG.CONSULT_PHONE + ')로 문의</a>해 주세요.' : ' 전화로 문의해 주세요.');
-  }
-
-  consultForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!validateConsult()) return;
-
-    var payload = consultPayload();
-    if (payload.company) {  /* 허니팟에 값이 차 있으면 조용히 무시 */
-      renderConsultResult(payload);
-      return;
-    }
-
-    var btn = $('cSubmit');
-
-    if (!CONFIG.SUBMIT_ENDPOINT) {
-      consultFail('상담 접수 주소가 아직 설정되지 않았습니다. (운영자: assets/app.js 의 CONFIG.SUBMIT_ENDPOINT)');
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = '신청 중…';
-    hideErr('errConsent');
-
-    var opts;
-    if (CONFIG.SUBMIT_FORMAT === 'form') {
-      var fp = new FormData();
-      fp.append('name', payload.name);
-      fp.append('phone', payload.phone);
-      fp.append('sido', payload.region.sido);
-      fp.append('sigungu', payload.region.sigungu);
-      fp.append('grade', payload.grade);
-      fp.append('moveIn', payload.moveIn);
-      fp.append('memo', payload.memo);
-      fp.append('estimate', payload.estimate ? String(payload.estimate.monthlyTotal) : '');
-      fp.append('page', payload.page);
-      fp.append('_subject', '[요양원 상담] ' + payload.name + ' / ' + payload.region.sido + ' ' + payload.region.sigungu);
-      opts = { method: 'POST', body: fp, headers: { 'Accept': 'application/json' } };
-    } else if (CONFIG.SUBMIT_FORMAT === 'no-cors') {
-      opts = {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      };
-    } else {
-      opts = {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      };
-    }
-
-    fetch(CONFIG.SUBMIT_ENDPOINT, opts)
-      .then(function (res) {
-        /* no-cors 는 opaque 응답(res.ok=false, status=0)이지만 전송은 된 상태 */
-        if (CONFIG.SUBMIT_FORMAT === 'no-cors') return null;
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res;
-      })
-      .then(function () {
-        renderConsultResult(payload);
-        try {
-          /* 전환 측정: GA4/네이버/메타 픽셀이 설치되어 있으면 이벤트만 남깁니다 (수집 정보 없음) */
-          if (typeof window.gtag === 'function') window.gtag('event', 'consult_submit', { source: 'yoyang_calc' });
-        } catch (err) { }
-      })
-      .catch(function () {
-        consultFail('신청을 보내지 못했습니다. 네트워크를 확인해 주세요.');
-      });
   });
 
   /* ======================= 11. 광고 ======================= */
@@ -1070,15 +798,8 @@
   paint();
   stamp();
   fillSigungu(sigunguSel, '');
-  fillSigungu($('cSigungu'), '');
   refreshFinderLinks();
   initAds();
-
-  /* 전화 상담 번호가 설정되어 있으면 안내문에 표시 */
-  if (CONFIG.CONSULT_PHONE) {
-    $('consultDis').innerHTML = '신청 내용은 상담 목적으로만 사용되며, 상담 완료 후 1년간 보관 후 파기됩니다. ' +
-      '전화 상담 <a href="tel:' + esc(CONFIG.CONSULT_PHONE) + '">' + esc(CONFIG.CONSULT_PHONE) + '</a>';
-  }
 
   /* 해시(#find, #info)로 바로 열기 */
   if (location.hash === '#find' || location.hash === '#info') showTab(location.hash.slice(1), false);

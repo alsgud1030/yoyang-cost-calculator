@@ -93,13 +93,6 @@ a{color:var(--green)}
   display:grid;place-items:center;font-size:13px;font-weight:800;flex:0 0 auto;
 }
 .brand small{font-weight:500;color:var(--ink-soft);font-size:11px;letter-spacing:0}
-.head-cta{
-  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
-  appearance:none;border:0;background:var(--green);color:var(--green-ink);
-  font:inherit;font-size:13px;font-weight:700;padding:9px 13px;border-radius:9px;
-  cursor:pointer;min-height:38px;
-}
-.head-cta .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
 
 /* ------------------------------------------------------------------ hero */
 .hero{padding:26px 2px 8px}
@@ -627,32 +620,6 @@ footer.site-foot .links a{font-weight:600;color:var(--ink)}
   color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;
 }
 
-form.consult .fgrid{display:grid;grid-template-columns:1fr;gap:12px}
-@media (min-width:560px){form.consult .fgrid.two{grid-template-columns:1fr 1fr}}
-form.consult label.f{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
-form.consult label.f .req{color:var(--seal);margin-left:3px}
-form.consult .input,
-form.consult .textarea{
-  width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);
-  color:var(--ink);font:inherit;font-size:16px;padding:0 12px;height:48px;
-}
-form.consult .textarea{height:auto;min-height:84px;padding:11px 12px;resize:vertical;line-height:1.55;font-size:16px}
-form.consult .input:focus,
-form.consult .textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 18%,transparent)}
-form.consult .input[aria-invalid="true"],
-form.consult .textarea[aria-invalid="true"]{border-color:var(--seal);box-shadow:0 0 0 3px color-mix(in srgb,var(--seal) 15%,transparent)}
-form.consult .err{color:var(--seal);font-size:11.5px;margin:4px 0 0;font-weight:600;min-height:0}
-form.consult .field-block{margin-top:0}
-form.consult .group{margin-top:14px}
-form.consult .group > .glabel{font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:7px;display:block}
-form.consult .chips .chip{min-height:40px;padding:8px 12px;font-size:13px}
-form.consult .consent{
-  display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px;
-  border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:12.5px;line-height:1.55;
-}
-form.consult .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--green);flex:0 0 auto}
-form.consult .consent a{font-weight:700}
-form.consult .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* 모달 안의 기본 버튼 (등급 체크 모달 등) */
 .modal .submit{
   width:100%;margin-top:16px;appearance:none;border:0;cursor:pointer;font:inherit;
@@ -660,19 +627,6 @@ form.consult .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hi
   border-radius:11px;padding:15px;min-height:52px;
 }
 .modal .dis{font-size:11px;color:var(--ink-soft);margin:10px 0 0;line-height:1.6}
-
-form.consult .submit{
-  width:100%;margin-top:16px;appearance:none;border:0;cursor:pointer;font:inherit;
-  font-size:15px;font-weight:800;background:var(--green);color:var(--green-ink);
-  border-radius:11px;padding:15px;min-height:52px;
-}
-form.consult .submit[disabled]{opacity:.6;cursor:progress}
-form.consult .dis{font-size:11px;color:var(--ink-soft);margin:10px 0 0;line-height:1.6}
-form.consult .summaryline{
-  margin-top:14px;padding:10px 12px;border-radius:9px;background:var(--green-soft);
-  font-size:12px;line-height:1.55;
-}
-form.consult .summaryline b{font-family:ui-monospace,Menlo,monospace}
 
 .resultpanel{text-align:center;padding:8px 0 0}
 .resultpanel .big{font-size:40px;line-height:1;margin-bottom:8px}

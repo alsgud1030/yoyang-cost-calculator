@@ -184,6 +184,14 @@ table.itemtable{min-width:0}
 table.itemtable th,table.itemtable td{padding:6px 5px}
 table.itemtable thead th:nth-child(3){white-space:normal;line-height:1.3}
 table.itemtable input.num{min-width:56px;width:100%;height:34px;font-size:12px;padding:0 4px}
+@media (max-width:560px){
+  table.itemtable thead th:nth-child(5),table.itemtable tbody td:nth-child(5){display:none}
+  table.itemtable th,table.itemtable td{padding:5px 4px;font-size:11.5px}
+  table.itemtable input.num{min-width:40px;font-size:11.5px;padding:0 3px}
+}
+@media (max-width:520px){
+  section[id],#guides{scroll-margin-top:104px}
+}
 .tblnote{font-size:11.5px;color:var(--ink-soft);margin:6px 0 0;line-height:1.6}
 
 /* 단계 목록 */

@@ -315,11 +315,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     var rows = [];
     rows.push('<div class="rrow strong"><span class="lb">요양원 (시설급여)</span><span class="dot"></span><span class="vl">' + won(r.nursing.total) + '</span></div>');
-    rows.push('<div class="rrow sub"><span class="lb">급여 20% · 식대 · 침실</span><span class="dot"></span><span class="vl">' + won(r.nursing.copay) + ' + ' + won(r.nursing.food + r.nursing.snack + r.nursing.room) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">급여 본인부담</span><span class="dot"></span><span class="vl">' + won(r.nursing.copay) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">식대·간식·침실</span><span class="dot"></span><span class="vl">' + won(r.nursing.food + r.nursing.snack + r.nursing.room) + '</span></div>');
     rows.push('<div class="rrow strong"><span class="lb">요양병원</span><span class="dot"></span><span class="vl">' + won(r.hospital.total) + '</span></div>');
-    rows.push('<div class="rrow sub"><span class="lb">진료 · 식대 · 간병 · 병실</span><span class="dot"></span><span class="vl">' + won(r.hospital.fee) + ' + ' + won(r.hospital.food) + ' + ' + won(r.hospital.care) + ' + ' + won(r.hospital.room) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">입원진료비</span><span class="dot"></span><span class="vl">' + won(r.hospital.fee) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">식대</span><span class="dot"></span><span class="vl">' + won(r.hospital.food) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">간병비</span><span class="dot"></span><span class="vl">' + won(r.hospital.care) + '</span></div>');
+    if (r.hospital.room > 0) rows.push('<div class="rrow sub"><span class="lb">상급병실료</span><span class="dot"></span><span class="vl">' + won(r.hospital.room) + '</span></div>');
     rows.push('<div class="rrow strong"><span class="lb">주야간보호</span><span class="dot"></span><span class="vl">' + won(r.daycare.total) + '</span></div>');
-    rows.push('<div class="rrow sub"><span class="lb">급여 ' + r.daycare.copay.toLocaleString('ko-KR') + '원 · 식사</span><span class="dot"></span><span class="vl">' + won(r.daycare.food) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">급여 본인부담</span><span class="dot"></span><span class="vl">' + won(r.daycare.copay) + '</span></div>');
+    rows.push('<div class="rrow sub"><span class="lb">식사재료비</span><span class="dot"></span><span class="vl">' + won(r.daycare.food) + '</span></div>');
     document.getElementById('resBody').innerHTML = rows.join('');
 
     document.getElementById('resTotal').innerHTML =

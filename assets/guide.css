@@ -106,7 +106,7 @@ input.num:focus{outline:2px solid var(--green);outline-offset:1px}
 .rrow .lb{color:var(--ink-soft);flex:0 0 auto}
 .rrow .lb b{color:var(--ink);font-weight:600}
 .rrow .dot{flex:1 1 auto;border-bottom:1px dotted var(--line);height:1px;margin:0 3px 5px;min-width:6px}
-.rrow .vl{flex:0 0 auto;font-family:ui-monospace,Menlo,monospace;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.rrow .vl{flex:0 0 auto;max-width:66%;font-family:ui-monospace,Menlo,monospace;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .rrow.minus .vl{color:var(--green)}
 .rrow.strong .lb{color:var(--ink);font-weight:700}
 .rrow.strong .vl{font-size:14px;font-weight:700}
@@ -179,6 +179,10 @@ table.rate td.num,table.rate th.num{font-family:ui-monospace,Menlo,monospace;fon
 table.rate caption{font-size:11.5px}
 table.rate input.num{height:36px;font-size:12.5px;padding:0 6px;min-width:78px;font-weight:600}
 table.rate td:has(input.num){padding:4px 6px}
+table.itemtable{min-width:0}
+table.itemtable th,table.itemtable td{padding:6px 5px}
+table.itemtable thead th:nth-child(3){white-space:normal;line-height:1.3}
+table.itemtable input.num{min-width:56px;width:100%;height:34px;font-size:12px;padding:0 4px}
 .tblnote{font-size:11.5px;color:var(--ink-soft);margin:6px 0 0;line-height:1.6}
 
 /* 단계 목록 */
@@ -215,6 +219,10 @@ table.rate td:has(input.num){padding:4px 6px}
 .ck-empty{font-size:11.5px;color:var(--ink-soft);margin:6px 0 0}
 
 /* 자가진단 문항 */
+.consent:has(input:checked),.checkgroup label:has(input:checked){
+  background:var(--green-soft) !important;
+  border-color:color-mix(in srgb,var(--green) 40%,transparent) !important;
+}
 .cklist{display:grid;gap:6px;margin:10px 0 0}
 .cklist.two{grid-template-columns:1fr}
 @media (min-width:680px){.cklist.two{grid-template-columns:1fr 1fr}}
@@ -265,6 +273,8 @@ table.rate td:has(input.num){padding:4px 6px}
 .rlink .ra{margin-left:auto;color:var(--ink-soft);font-family:ui-monospace,Menlo,monospace;align-self:center}
 
 /* 홈 허브 카드 */
+#guides{scroll-margin-top:86px}
+section[id]{scroll-margin-top:86px}
 .hub{margin:24px 0 0}
 .hub .hubgroup{margin:14px 0 0}
 .hub .hubgroup h3{font-size:12px;letter-spacing:.1em;color:var(--ink-soft);font-weight:800;text-transform:uppercase;margin:0 0 8px}

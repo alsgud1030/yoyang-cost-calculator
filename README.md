@@ -71,6 +71,13 @@ REVERSE_GEOCODE_URL: 'https://api.bigdatacloud.net/data/reverse-geocode-client',
 
 광고 없이 제휴 배너만 쓸 경우: `index.html`의 `<aside class="adslot">` 안 `data-ad-body` 부분을 `<a href="제휴링크" rel="noopener sponsored"><img ...></a>`로 교체하고, `CONFIG.ADSENSE_CLIENT`는 비워 두세요.
 
+### 3-3-1. assets 수정 후 캐시 갱신
+
+`index.html`·`privacy.html`의 `<link rel="stylesheet" href="assets/style.css?v=...">`와
+`<script src="assets/app.js?v=...">`에 붙은 `v=` 값을 바꾸면, 다시 방문한 이용자에게
+바로 새 파일이 내려갑니다(깃허브 페이지스는 파일을 10분간 캐시합니다).
+`assets/style.css`·`assets/app.js`를 고쳤다면 `v=2026-12-08b` 같은 값을 한 글자만 올려 주세요.
+
 ### 3-4. 검색엔진 등록
 
 | 검색엔진 | 할 일 |

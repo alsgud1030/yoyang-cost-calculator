@@ -43,16 +43,18 @@ python3 -m http.server 8080
 
 ---
 
-## 3. 배포 전 설정 (중요)
+## 3. 배포 설정 현황
 
-### 3-1. 한 번에 바꿔야 하는 문자열
+### 3-1. 반영된 값 (2026-12-08 기준)
 
-| 찾을 문자열 | 바꿀 값 | 들어 있는 파일 |
+| 항목 | 적용 값 | 위치 |
 |---|---|---|
-| `https://example.com` | 실제 도메인 (예: `https://yoyang-calc.kr`) | index.html, privacy.html, sitemap.xml, robots.txt |
-| `pub-5286197749685813` (적용 완료) | 애드센스 게시자 ID | ads.txt |
-| `help@example.com` | 운영 문의 메일 | index.html |
-| `[사업자명]` `[이름]` `[전화번호]` `[이메일]` 등 | 실제 사업자 정보 | privacy.html |
+| 도메인 | `https://alsgud1030.github.io/yoyang-cost-calculator/` | index.html, privacy.html, sitemap.xml, robots.txt |
+| 애드센스 게시자 ID | `pub-5286197749685813` | ads.txt, index.html·privacy.html `<head>` 스크립트 |
+| 운영 문의 메일 | `alsgud1030@naver.com` | index.html, privacy.html |
+| 사업자(운영자)·개인정보 보호책임자 | 성민형 / `alsgud1030@naver.com` / 호스팅: GitHub Pages (GitHub, Inc.) | privacy.html |
+
+다른 도메인으로 옮길 때는 위 도메인 문자열을 파일 전체에서 찾아 바꿉니다.
 
 ### 3-2. `assets/app.js` 상단 CONFIG
 

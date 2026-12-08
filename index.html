@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<!-- =====================================================================
+     [배포 전 교체] 아래 SITE_URL 자리에 실제 도메인을 넣으세요.
+     예: https://yoyang-calc.kr  → canonical / og:url / og:image 전부 같은 도메인으로.
+     파일 안에서 "https://alsgud1030.github.io/yoyang-cost-calculator" 을 모두 찾아 바꾸면 됩니다.
+     ===================================================================== -->
+<title>요양원 비용 계산기 2026 | 장기요양 본인부담금·식대·상급침실료 한 번에</title>
+<meta name="description" content="2026년 장기요양 수가로 요양원·공동생활가정·주야간보호의 한 달 본인부담금을 계산합니다. 등급, 감경(40%·60%), 월 한도 초과분, 식대·간식비·상급침실료까지 반영. 우리 지역 요양원 찾기와 무료 상담 연결까지 한 페이지에서.">
+<meta name="keywords" content="요양원 비용 계산기,요양원 한달 비용,장기요양 본인부담금 계산기,2026 요양원 수가,요양원 식대,식재료비,상급침실료,노인요양시설,공동생활가정,주야간보호 비용,장기요양 등급">
+<meta name="author" content="요양원 비용 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<!-- 네이버 서치어드바이저 / 구글 서치콘솔 소유 확인 메타태그는 발급받은 값으로 교체하세요.
+<meta name="naver-site-verification" content="발급받은 값">
+<meta name="google-site-verification" content="발급받은 값">
+-->
+<link rel="canonical" href="https://alsgud1030.github.io/yoyang-cost-calculator/">
+
+<meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181A" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="요양원 비용 계산기 2026">
+<meta property="og:title" content="요양원 비용 계산기 2026 | 한 달 본인부담금 30초 계산">
+<meta property="og:description" content="등급·감경·한도초과·식대·상급침실료를 넣으면 보호자가 실제로 낼 돈이 나옵니다. 2026년 고시 수가 기준, 우리 지역 요양원 찾기와 무료 상담까지.">
+<meta property="og:url" content="https://alsgud1030.github.io/yoyang-cost-calculator/">
+<meta property="og:image" content="https://alsgud1030.github.io/yoyang-cost-calculator/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="요양원 비용 계산기 2026 — 월 예상 청구서 화면">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="요양원 비용 계산기 2026">
+<meta name="twitter:description" content="2026년 장기요양 수가로 요양원 한 달 본인부담금을 계산합니다. 식대·상급침실료까지 반영.">
+<meta name="twitter:image" content="https://alsgud1030.github.io/yoyang-cost-calculator/assets/og-cover.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6B4E'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='700' fill='%23FFFDF7' text-anchor='middle'%3E%EC%9A%94%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6B4E'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='700' fill='%23FFFDF7' text-anchor='middle'%3E%EC%9A%94%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+
+<!--
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │ 애드센스 승인 후 아래 주석을 풀고 ca-pub-... 를 실제 값으로 바꾸세요.   │
+  │ (승인 전에는 스크립트를 넣지 않는 편이 심사에 유리합니다.)            │
+  │                                                                     │
+  │ <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  │                                                                     │
+  │ 광고 슬롯(<div class="adslot" data-ad="top|mid|bottom">)은             │
+  │ assets/app.js 상단 CONFIG.ADSENSE_CLIENT / ADSENSE_SLOTS 값만 채우면  │
+  │ 자동으로 <ins class="adsbygoogle"> 로 교체됩니다.                     │
+  └─────────────────────────────────────────────────────────────────────┘
+-->
+
+<!-- 구조화 데이터: SoftwareApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "요양원 비용 계산기 2026",
+  "alternateName": "장기요양 본인부담금 계산기",
+  "url": "https://alsgud1030.github.io/yoyang-cost-calculator/",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "요양원 비용 계산",
+  "operatingSystem": "Web (모바일·PC 브라우저)",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "2026년 장기요양보험 고시 수가를 기준으로 노인요양시설(요양원), 노인요양공동생활가정, 주야간보호의 월 본인부담금과 식대·간식비·상급침실료를 합산해 보호자의 실제 부담액을 계산합니다.",
+  "featureList": [
+    "1·2·3~5등급 및 인지지원등급별 시설급여 수가 계산",
+    "본인부담 20%·12%·8%·0% 감경 반영",
+    "재가급여(주야간보호) 월 한도액과 15일·8시간 한도 증액 반영",
+    "식재료비·간식비·상급침실료 등 비급여 합산",
+    "시·군·구별 요양원 찾기와 공단 기관정보 연결",
+    "무료 상담 신청"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "description": "계산과 조회는 무료입니다."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "요양원 비용 계산기",
+    "url": "https://alsgud1030.github.io/yoyang-cost-calculator/"
+  }
+}
+</script>
+
+<!-- 구조화 데이터: FAQPage (아래 FAQ 내용과 일치) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "요양원 1일 수가가 등급마다 다른데, 3·4·5등급은 왜 같나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시 제44조가 노인요양시설 1일 급여비용을 1등급·2등급·3~5등급 세 구간으로만 정하기 때문입니다. 2026년 기준 요양보호사가 입소자 2.1명당 1명 이상인 시설은 1등급 93,070원, 2등급 86,340원, 3~5등급 81,540원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "본인부담 20%인데 12%, 8%는 뭔가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "감경입니다. 건강보험료 순위 하위 25% 이하이거나 의료급여 2~9호 수급권자 등이면 본인부담의 60%를 깎아 시설 8%·재가 6%가 되고, 순위 25% 초과~50% 이하면 40%를 깎아 시설 12%·재가 9%가 됩니다. 기초생활보장 의료급여 수급자는 0%입니다. 감경은 급여비용에만 적용되고 식대·침실료 같은 비급여는 그대로 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "식대는 왜 보험이 안 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "장기요양보험법 시행규칙 제14조가 식사재료비, 상급침실(1·2인실) 추가비용, 이·미용비를 비급여로 정하고 있기 때문입니다. 순수 식재료비만 별도로 받을 수 있고, 전국 요양원이 공단에 신고한 하루 식재료비 중앙값은 2026년 기준 10,500원 선입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1인실을 쓰면 얼마나 더 드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상급침실료는 전액 본인부담이고 시설이 자율로 정합니다. 공단 신고값 집계로 2인실은 월 중앙값 약 18만 원, 1인실은 약 30만 원 수준입니다. 다만 시설 사정으로 1·2인실에 배정된 경우에는 받을 수 없고, 보호자가 원해서 쓸 때만 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주야간보호는 한도를 넘으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "재가급여는 등급별 월 한도액 안에서만 본인부담률이 적용되고, 넘는 금액은 전액 본인부담입니다. 하루 8시간 이상을 월 15일 이상 이용하면 1·2등급은 한도가 10%, 3~5등급은 20% 늘어납니다. 이 계산기는 그 증액까지 반영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 금액이 실제 청구서와 다른 이유는요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계산기는 기본 수가만 사용합니다. 실제로는 공휴일 30%·야간 20% 가산, 입·퇴소 당일 50% 산정, 외박 50% 산정, 다른 재가급여와 합산한 한도, 시설별 비급여에 따라 달라집니다. 기저귀 같은 개인 물품과 병원 진료비는 포함되지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">요</span>
+      <span>요양원 비용 계산기 <small>2026</small></span>
+    </a>
+    <button type="button" class="head-cta" data-open-consult>
+      <span class="dot" aria-hidden="true"></span>무료 상담
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="eyebrow"><span>노인장기요양보험</span><i></i><span>2026년 고시 수가</span><i></i><span>비급여 포함</span></div>
+    <h1>요양원 한 달,<br><em>실제로 낼 돈</em>은 얼마일까</h1>
+    <p class="lede">등급과 감경, <b>식대·간식비·상급침실료</b>까지 넣으면 보호자가 실제로 내는 금액이 나옵니다. 2026년 1월 1일부터 적용되는 공단 수가 기준입니다.</p>
+    <ul class="factstrip">
+      <li>요양원 2등급 · 30일 <b>518,040원</b><span style="opacity:.75">(본인부담 20%, 비급여 제외)</span></li>
+      <li>식재료비 중앙값 <b>10,500원</b>/일</li>
+      <li>1인실 <b>약 30만 원</b>/월</li>
+    </ul>
+  </section>
+
+  <!-- ============================== TABS ============================== -->
+  <div class="tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true" data-tab="calc">비용 계산</button>
+    <button type="button" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="false" data-tab="find">가까운 요양원 찾기</button>
+    <button type="button" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" data-tab="info">2026 수가·비급여</button>
+  </div>
+
+  <!-- ========================== PANEL: 계산 =========================== -->
+  <section class="tabpanel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
+    <div class="grid">
+      <!-- ---------------- 입력 ---------------- -->
+      <div class="col-a" id="form">
+
+        <div class="field">
+          <div class="flabel"><span class="num">01</span><span class="txt">어디서 지내나요</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-k="type" data-v="nursing" aria-pressed="true">요양원</button>
+            <button type="button" class="chip" data-k="type" data-v="group" aria-pressed="false">공동생활가정</button>
+            <button type="button" class="chip" data-k="type" data-v="daycare" aria-pressed="false">주야간보호</button>
+          </div>
+          <p class="note" id="typeNote">노인요양시설(요양원) · 요양보호사 2.1명당 1명 이상 배치 기준</p>
+        </div>
+
+        <div class="field" id="bandField" hidden>
+          <div class="flabel"><span class="num">02</span><span class="txt">하루 몇 시간 머무나요</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-k="band" data-v="3-6" aria-pressed="false">3~6시간</button>
+            <button type="button" class="chip" data-k="band" data-v="6-8" aria-pressed="false">6~8시간</button>
+            <button type="button" class="chip" data-k="band" data-v="8-10" aria-pressed="true">8~10시간</button>
+            <button type="button" class="chip" data-k="band" data-v="10-13" aria-pressed="false">10~13시간</button>
+            <button type="button" class="chip" data-k="band" data-v="13+" aria-pressed="false">13시간 초과</button>
+          </div>
+          <p class="note">송영 차량이 집에 도착한 때부터 다시 집에 내려준 때까지로 셉니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel">
+            <span class="num" id="gradeNum">02</span>
+            <span class="txt">장기요양등급</span>
+            <button type="button" class="linkbtn" id="openCheck" style="margin-left:auto;padding:0">등급을 모르겠어요</button>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-k="grade" data-v="1" aria-pressed="false">1등급</button>
+            <button type="button" class="chip" data-k="grade" data-v="2" aria-pressed="true">2등급</button>
+            <button type="button" class="chip" data-k="grade" data-v="3" aria-pressed="false">3등급</button>
+            <button type="button" class="chip" data-k="grade" data-v="4" aria-pressed="false">4등급</button>
+            <button type="button" class="chip" data-k="grade" data-v="5" aria-pressed="false">5등급</button>
+            <button type="button" class="chip" data-k="grade" data-v="cog" aria-pressed="false">인지지원</button>
+          </div>
+          <p class="note" id="gradeNote">3·4·5등급은 시설 수가가 같습니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel"><span class="num" id="copayNum">03</span><span class="txt">본인부담 구분</span></div>
+          <div class="chips">
+            <button type="button" class="chip" data-k="copay" data-v="normal" aria-pressed="true">일반 <small data-pct="normal">20%</small></button>
+            <button type="button" class="chip" data-k="copay" data-v="r40" aria-pressed="false">40% 감경 <small data-pct="r40">12%</small></button>
+            <button type="button" class="chip" data-k="copay" data-v="r60" aria-pressed="false">60% 감경 <small data-pct="r60">8%</small></button>
+            <button type="button" class="chip" data-k="copay" data-v="free" aria-pressed="false">기초수급 <small data-pct="free">0%</small></button>
+          </div>
+          <p class="note" id="copayNote">감경 여부는 공단이 결정합니다. 모르면 <b>일반</b>으로 두고 확인하세요.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel">
+            <span class="num" id="daysNum">04</span>
+            <span class="txt" id="daysLabel">한 달 입소 일수</span>
+            <span class="hint" id="daysHint">월 중 입·퇴소는 실제 일수로</span>
+          </div>
+          <div class="stepper">
+            <div class="box">
+              <button type="button" data-act="daysDown" aria-label="하루 줄이기">−</button>
+              <input id="days" type="number" inputmode="numeric" min="1" max="31" value="30" aria-label="이용 일수">
+              <button type="button" data-act="daysUp" aria-label="하루 늘리기">+</button>
+            </div>
+            <span class="unit">일</span>
+            <div class="chips" id="dayQuick" style="margin-left:auto">
+              <button type="button" class="chip" data-k="days" data-v="30" aria-pressed="true">30일</button>
+              <button type="button" class="chip" data-k="days" data-v="31" aria-pressed="false">31일</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="flabel">
+            <span class="num" id="nonNum">05</span>
+            <span class="txt">시설이 정하는 돈 <span style="font-weight:500;color:var(--ink-soft);font-size:12px">비급여</span></span>
+          </div>
+
+          <!-- ★ 비급여 안내: 모든 화면에서 가장 눈에 띄는 위치 -->
+          <div class="nonnotice" role="note">
+            <span class="nt"><span class="ic" aria-hidden="true">⚠</span>식대·간식비·상급침실료는 요양원마다 금액이 모두 다릅니다</span>
+            <p>아래 기본값은 전국 요양원 신고값의 <b>참고용 평균(중앙값)</b>일 뿐입니다. <b>실제 비용은 입소 예정 시설의 비급여 안내표(비급여 수가표)를 꼭 확인하세요.</b> 같은 방·같은 식사라도 시설에 따라 한 달 10만 원 이상 차이가 납니다.</p>
+            <ul>
+              <li>식재료비: 하루 7,500원 ~ 12,900원 (서울은 12,000~14,000원대)</li>
+              <li>간식비: 하루 1,500~3,000원, 식대에 포함해 받는 곳도 많음</li>
+              <li>상급침실료: 1인실 월 약 30만 원, 2인실 약 18만 원 (시설 자율)</li>
+            </ul>
+            <button type="button" class="go" data-goto-find>우리 지역 시설 비급여 확인하는 방법 →</button>
+          </div>
+
+          <div class="rangeheads">
+            <span id="foodLabel">하루 식재료비</span>
+            <span id="foodEcho">10,500원</span>
+          </div>
+          <input id="foodRange" type="range" min="0" max="25000" step="500" value="10500" aria-label="하루 식재료비">
+          <div class="moneyrow">
+            <input id="food" type="number" inputmode="numeric" min="0" max="100000" step="100" value="10500" aria-label="하루 식재료비 직접 입력">
+            <span>원 / 1일</span>
+          </div>
+
+          <label class="toggle">
+            <input type="checkbox" id="snackOn">
+            <span class="track"></span>
+            <span>간식비를 식대와 따로 받아요</span>
+          </label>
+          <div id="snackBlock" hidden>
+            <div class="moneyrow">
+              <input id="snack" type="number" inputmode="numeric" min="0" max="50000" step="100" value="2000" aria-label="하루 간식비">
+              <span>원 / 1일</span>
+            </div>
+          </div>
+
+          <div id="roomBlock">
+            <div class="flabel" style="margin:16px 0 9px">
+              <span class="txt" style="font-size:13.5px;font-weight:600;color:var(--ink-soft)">침실</span>
+            </div>
+            <div class="chips">
+              <button type="button" class="chip" data-k="room" data-v="none" aria-pressed="true">다인실 <small>0원</small></button>
+              <button type="button" class="chip" data-k="room" data-v="twin" aria-pressed="false">2인실 <small>18만</small></button>
+              <button type="button" class="chip" data-k="room" data-v="single" aria-pressed="false">1인실 <small>30만</small></button>
+              <button type="button" class="chip" data-k="room" data-v="custom" aria-pressed="false">직접입력</button>
+            </div>
+            <div id="roomCustomBlock" hidden>
+              <div class="moneyrow">
+                <input id="roomCustom" type="number" inputmode="numeric" min="0" max="5000000" step="10000" value="0" aria-label="월 상급침실료 직접 입력">
+                <span>원 / 1개월</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="note" id="nonNote">식재료비·상급침실료는 <b>전액 본인부담</b>입니다. 감경·면제와 관계없습니다.</p>
+        </div>
+
+        <details class="adv">
+          <summary>시설 조건 더 넣기 (요양보호사 배치 · 치매전담실)</summary>
+          <div class="inner">
+            <div style="margin-bottom:14px">
+              <div class="flabel" style="margin-bottom:9px"><span class="txt" style="font-size:13.5px">요양보호사 배치</span></div>
+              <div class="chips">
+                <button type="button" class="chip" data-k="staff" data-v="hi" aria-pressed="true">2.1명당 1명 이상</button>
+                <button type="button" class="chip" data-k="staff" data-v="lo" aria-pressed="false">2.1명당 1명 미만</button>
+              </div>
+              <p class="note">배치가 기준보다 적은 시설은 1일 수가가 낮습니다(1등급 4,550원 차).</p>
+            </div>
+            <div id="dementiaNursing">
+              <div class="flabel" style="margin-bottom:9px"><span class="txt" style="font-size:13.5px">치매전담실</span></div>
+              <div class="chips">
+                <button type="button" class="chip" data-k="dementia" data-v="off" aria-pressed="true">안 씀</button>
+                <button type="button" class="chip" data-k="dementia" data-v="ga" aria-pressed="false">가형</button>
+                <button type="button" class="chip" data-k="dementia" data-v="na" aria-pressed="false">나형</button>
+              </div>
+              <p class="note">치매전담실은 2등급부터 적용됩니다. 3~5등급은 시설입소 인정이 필요합니다.</p>
+            </div>
+            <div id="dementiaGroup" hidden>
+              <div class="flabel" style="margin-bottom:9px"><span class="txt" style="font-size:13.5px">치매전담형</span></div>
+              <div class="chips">
+                <button type="button" class="chip" data-k="dementia" data-v="off" aria-pressed="true">일반</button>
+                <button type="button" class="chip" data-k="dementia" data-v="on" aria-pressed="false">치매전담형</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 광고 슬롯 (계산기 입력 하단)
+             · 애드센스: assets/app.js 의 CONFIG.ADSENSE_CLIENT / ADSENSE_SLOTS.mid 를 채우면 자동 삽입됩니다.
+             · 제휴 배너를 직접 넣을 때는 아래 주석처럼 <a><img></a> 를 넣고 data-ad-body 를 지우세요.
+             예)
+             <a href="https://제휴사주소/?aff=내코드" target="_blank" rel="noopener sponsored">
+               <img src="assets/banner-320x100.png" width="320" height="100" alt="제휴 배너" loading="lazy">
+             </a> -->
+        <aside class="adslot" data-ad="mid" aria-label="광고">
+          <span class="adlabel">AD</span>
+          <div class="adbody" data-ad-body>광고 영역<br><span style="font-size:10.5px">배포 후 이 자리에 애드센스 또는 제휴 배너가 표시됩니다.</span></div>
+        </aside>
+      </div>
+
+      <!-- ---------------- 청구서 ---------------- -->
+      <div class="col-b">
+        <section class="bill" id="bill" aria-label="월 예상 청구서">
+          <div class="bill-head">
+            <div class="kicker">Monthly estimate</div>
+            <h2>월 예상 청구서</h2>
+            <div class="sub" id="billSub">노인요양시설 · 2등급 · 일반 20%</div>
+          </div>
+          <div class="seal" id="seal"><b>예상</b><small>2026</small></div>
+          <div class="bill-body" id="billBody"><!-- script --></div>
+          <div class="total">
+            <div class="tlabel">보호자가 내는 돈</div>
+            <div class="tnum" id="total" aria-live="polite">0원</div>
+            <div class="tsub" id="totalSub">한 달 기준</div>
+          </div>
+          <div class="after" id="after"></div>
+          <div class="actions">
+            <button type="button" id="summaryBtn" class="primary" aria-expanded="false" aria-controls="summaryBox">요약 텍스트 보기</button>
+          </div>
+          <div class="summarybox" id="summaryBox" hidden>
+            <div class="summarybox-head">
+              <span>길게 눌러 선택한 뒤 복사하세요</span>
+              <button type="button" id="selectAllBtn">전체 선택</button>
+            </div>
+            <pre class="summarytext" id="summaryText"></pre>
+          </div>
+        </section>
+
+        <div class="cta">
+          <h3>이 금액, 실제 견적과 맞춰 보세요</h3>
+          <p>같은 등급이라도 시설의 비급여(식대·침실료)와 가산에 따라 한 달 20만 원 이상 차이가 납니다. 계산 결과를 담아 무료 상담을 신청할 수 있습니다.</p>
+          <button type="button" class="btn-primary" data-open-consult>무료 요양원 상담 신청 <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="fineprint">상담은 무료이며, 신청 시 계산 결과가 함께 전달됩니다. 개인정보는 상담 목적으로만 사용합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== PANEL: 찾기 =========================== -->
+  <section class="tabpanel" id="panel-find" role="tabpanel" aria-labelledby="tab-find" tabindex="0" hidden>
+    <div class="section" style="margin-top:18px">
+      <h2>우리 지역 요양원 찾기</h2>
+      <p class="sub">지역을 고르면 <b>공단 공식 기관정보</b>(평가등급·정원·급여종류)와 <b>지도 검색</b>으로 바로 연결됩니다. 현재 위치로도 찾을 수 있습니다.</p>
+    </div>
+
+    <div class="finder">
+      <h3>1. 지역 선택</h3>
+      <p class="hint">시·도와 시·군·구를 고르면 아래 버튼이 그 지역으로 연결됩니다.</p>
+      <div class="region-row">
+        <div class="fieldset">
+          <label for="sido">시·도</label>
+          <select class="select" id="sido" aria-describedby="regionHint">
+            <option value="">시·도 선택</option>
+          </select>
+        </div>
+        <div class="fieldset">
+          <label for="sigungu">시·군·구</label>
+          <select class="select" id="sigungu" disabled>
+            <option value="">시·군·구 선택</option>
+          </select>
+        </div>
+      </div>
+      <div class="region-actions">
+        <button type="button" class="btn-ghost" id="useLocation">
+          <span aria-hidden="true">◎</span> 현재 위치로 찾기
+        </button>
+        <button type="button" class="btn-ghost" id="clearRegion">지역 초기화</button>
+      </div>
+      <div class="locbox" id="locBox" hidden aria-live="polite"></div>
+
+      <div class="picked" id="picked" hidden>
+        <div class="pk">선택한 지역</div>
+        <div class="pn" id="pickedName">—</div>
+        <div class="pm" id="pickedMeta">아래에서 확인할 항목을 고르세요.</div>
+        <div class="prow">
+          <span class="regionname" id="regionName" title="공단 사이트 검색창에 붙여넣을 지역명">—</span>
+          <button type="button" class="btn-ghost" id="copyRegion" style="flex:0 0 auto">지역명 복사</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">2. 어디서 확인할까요</h3>
+      <p class="hint">공단 자료는 <b>평가등급·정원·급여종류</b>를, 지도는 <b>거리·연락처·리뷰</b>를 확인하는 데 좋습니다.</p>
+      <ul class="linkcards" id="linkCards">
+        <li>
+          <a class="linkcard" id="linkNhis" href="https://www.longtermcare.or.kr/npbs/r/a/201/selectLtcoSrch.web?menuId=npe0000002783&amp;zoomSize=" target="_blank" rel="noopener noreferrer">
+            <span class="lic nhis" aria-hidden="true">공</span>
+            <span>
+              <span class="lt">국민건강보험공단 장기요양기관 찾기 <span class="badge">공식</span></span>
+              <span class="ld" id="nhisDesc">전국 요양원의 평가등급·정원·급여종류·지정현황을 공단 공식 자료로 확인합니다.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="linkcard" id="linkNaver" href="https://map.naver.com/p/search/%EC%9A%94%EC%96%91%EC%9B%90" target="_blank" rel="noopener noreferrer">
+            <span class="lic naver" aria-hidden="true">N</span>
+            <span>
+              <span class="lt">네이버 지도에서 요양원 검색</span>
+              <span class="ld" id="naverDesc">내 위치에서 가까운 순서로, 거리·운영시간·리뷰를 함께 봅니다.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="linkcard" id="linkKakao" href="https://map.kakao.com/?q=%EC%9A%94%EC%96%91%EC%9B%90" target="_blank" rel="noopener noreferrer">
+            <span class="lic kakao" aria-hidden="true">K</span>
+            <span>
+              <span class="lt">카카오맵에서 요양원 검색</span>
+              <span class="ld" id="kakaoDesc">주변 요양원 목록과 전화번호, 길찾기를 한 번에 확인합니다.</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="note" role="note">공단 사이트가 열리면 <b>지역 → 시·도 → 시·군·구 → 급여종류 ‘노인요양시설’</b>을 차례로 고르고 검색하세요. 지역명은 위의 <b>지역명 복사</b> 버튼으로 복사할 수 있습니다.</p>
+    </div>
+
+    <div class="finder">
+      <h3>방문 전에 꼭 확인할 5가지</h3>
+      <p class="hint">전화 한 통으로 절반은 걸러낼 수 있습니다. 아래 순서대로 물어보세요.</p>
+      <ul class="checklist">
+        <li><span class="n">1</span><span><b>비급여 수가표를 받을 수 있나요?</b> 식재료비·간식비·상급침실료·이미용비가 항목별로 적힌 표를 요구하세요. 구두 안내만으로는 나중에 다툼이 생깁니다.</span></li>
+        <li><span class="n">2</span><span><b>지금 입소 대기자는 몇 명인가요?</b> 등급이 높을수록 대기가 길고, 1·2인실은 따로 기다려야 합니다.</span></li>
+        <li><span class="n">3</span><span><b>평가등급(종합점수)과 최근 지적사항</b>을 확인하세요. 공단 기관정보에서 A~E 등급과 점수를 볼 수 있습니다.</span></li>
+        <li><span class="n">4</span><span><b>요양보호사 1명이 몇 명을 보나요?</b> 2.1명당 1명 기준을 넘는지에 따라 1일 수가와 돌봄의 밀도가 달라집니다.</span></li>
+        <li><span class="n">5</span><span><b>치매전담실·촉탁의·재활 프로그램</b>이 있는지, 추가 비용이 있는지 물어보세요. 있는 시설은 수가 자체가 다릅니다.</span></li>
+      </ul>
+      <div class="callout">
+        <div class="ct">알아두세요</div>
+        <b>감경을 받아도 식대·침실료는 그대로</b>입니다. 공단 자료에 따르면 입소자 월평균 본인부담의 절반 이상이 비급여이고, 그 대부분이 식사재료비입니다. 상담할 때 “총액”과 “비급여”를 따로 적어 달라고 하세요.
+      </div>
+    </div>
+
+    <!-- 제휴 배너 자리: data-ad-body 를 지우고 <a><img></a> 로 교체 (rel="noopener sponsored") -->
+    <div class="adslot adslot-banner" data-ad="find" aria-label="광고">
+      <span class="adlabel">AD</span>
+      <div class="adbody" data-ad-body>광고 영역 · 제휴 배너</div>
+    </div>
+  </section>
+
+  <!-- ========================== PANEL: 수가 =========================== -->
+  <section class="tabpanel" id="panel-info" role="tabpanel" aria-labelledby="tab-info" tabindex="0" hidden>
+    <div class="section" style="margin-top:18px">
+      <h2>2026년 장기요양 수가 한눈에</h2>
+      <p class="sub">보건복지부 고시(제2025-247호, 2026.1.1. 시행 / 현행 제2026-189호) 기준입니다. 2026년 10월 개정에서도 시설·주야간보호 기본 수가는 바뀌지 않았습니다.</p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>시설급여 1일 수가 (원)</caption>
+        <thead><tr><th>구분</th><th>1등급</th><th>2등급</th><th>3~5등급</th></tr></thead>
+        <tbody>
+          <tr><th>요양원 · 보호사 2.1:1 이상</th><td>93,070</td><td>86,340</td><td>81,540</td></tr>
+          <tr><th>요양원 · 보호사 2.1:1 미만</th><td>88,520</td><td>82,120</td><td>77,540</td></tr>
+          <tr><th>공동생활가정(10인 미만)</th><td>74,590</td><td>69,210</td><td>63,800</td></tr>
+          <tr><th>치매전담실 가형</th><td>—</td><td>96,950</td><td>89,400</td></tr>
+          <tr><th>치매전담실 나형</th><td>—</td><td>90,160</td><td>83,140</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>주·야간보호 1일 수가 (재가, 본인부담 15% 기준)</caption>
+        <thead><tr><th>등급</th><th>3~6시간</th><th>6~8시간</th><th>8~10시간</th><th>10~13시간</th><th>13시간 초과</th></tr></thead>
+        <tbody>
+          <tr><th>1등급</th><td>41,820</td><td>56,060</td><td>69,730</td><td>76,820</td><td>82,370</td></tr>
+          <tr><th>2등급</th><td>38,720</td><td>51,930</td><td>64,590</td><td>71,160</td><td>76,310</td></tr>
+          <tr><th>3등급</th><td>35,740</td><td>47,940</td><td>59,640</td><td>65,750</td><td>70,500</td></tr>
+          <tr><th>4등급</th><td>34,120</td><td>46,300</td><td>58,010</td><td>64,090</td><td>68,860</td></tr>
+          <tr><th>5등급</th><td>32,490</td><td>44,650</td><td>56,360</td><td>62,460</td><td>67,240</td></tr>
+          <tr><th>인지지원</th><td>32,490</td><td>44,650</td><td>56,360</td><td>56,360</td><td>56,360</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>재가급여 월 한도액 (원)</caption>
+        <thead><tr><th>등급</th><th>1등급</th><th>2등급</th><th>3등급</th><th>4등급</th><th>5등급</th><th>인지지원</th></tr></thead>
+        <tbody>
+          <tr><th>월 한도액</th><td>2,512,900</td><td>2,331,200</td><td>1,528,200</td><td>1,409,700</td><td>1,208,900</td><td>676,320</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px">하루 8시간 이상을 월 15일 이상 이용하면 1·2등급은 한도가 10%, 3~5등급은 20% 늘어납니다. 한도를 넘는 금액은 감경과 관계없이 전액 본인부담입니다.</p>
+
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>본인부담률 (급여비용 대비)</caption>
+        <thead><tr><th>구분</th><th>시설급여</th><th>재가급여</th><th>대상</th></tr></thead>
+        <tbody>
+          <tr><th>일반</th><td>20%</td><td>15%</td><td>감경 대상 아님</td></tr>
+          <tr><th>40% 감경</th><td>12%</td><td>9%</td><td>건강보험료 순위 25% 초과~50% 이하</td></tr>
+          <tr><th>60% 감경</th><td>8%</td><td>6%</td><td>순위 25% 이하, 의료급여 2~9호 등</td></tr>
+          <tr><th>면제</th><td>0%</td><td>0%</td><td>기초생활보장 의료급여 수급자</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nonnotice" style="margin-top:18px" role="note">
+      <span class="nt"><span class="ic" aria-hidden="true">⚠</span>비급여는 시설이 정합니다</span>
+      <p>식사재료비·상급침실료(1·2인실)·이·미용비는 법정 비급여입니다. 아래 금액은 2026년 공단 신고값 <b>중앙값</b>이며, 시설마다 다르고 매년 바뀝니다. 계약 전에 반드시 해당 시설의 비급여 수가표를 받아 확인하세요.</p>
+      <ul>
+        <li>식재료비 하루 중앙값 <b>10,500원</b> (30일 315,000원) · 서울 12,000~14,000원</li>
+        <li>상급침실료 1인실 월 약 <b>30만 원</b>, 2인실 약 <b>18만 원</b></li>
+        <li>이·미용비 1회 중앙값 5,000원 (신고 기관 6% 내외)</li>
+      </ul>
+    </div>
+
+    <div class="cta" style="margin-top:22px">
+      <h3>숫자만으로는 결정하기 어렵습니다</h3>
+      <p>같은 등급·같은 지역에서도 시설별 총액 차이가 큽니다. 계산 결과를 가지고 무료 상담을 받아보세요.</p>
+      <button type="button" class="btn-primary" data-open-consult>무료 요양원 상담 신청 <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="fineprint">상담 신청 시 계산 결과가 함께 전달됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="faq" id="faq">
+    <h2>자주 묻는 질문</h2>
+
+    <details open>
+      <summary>요양원 1일 수가가 등급마다 다른데, 3·4·5등급은 왜 같나요?</summary>
+      <div class="ans">고시 제44조가 노인요양시설 1일 급여비용을 1등급·2등급·3~5등급 세 구간으로만 정하기 때문입니다. 2026년 기준 요양보호사가 입소자 2.1명당 1명 이상인 시설은 <b>1등급 93,070원, 2등급 86,340원, 3~5등급 81,540원</b>입니다. 등급에 따라 크게 갈리는 것은 집에서 받는 재가급여의 월 한도액 쪽입니다.</div>
+    </details>
+
+    <details>
+      <summary>본인부담 20%인데 12%, 8%는 뭔가요?</summary>
+      <div class="ans">감경입니다. 건강보험료 순위 하위 25% 이하(직장가입자는 재산 기준도 충족)이거나 의료급여 2~9호 수급권자 등이면 본인부담의 60%를 깎아 <b>시설 8%·재가 6%</b>가 되고, 순위 25% 초과~50% 이하면 40%를 깎아 <b>시설 12%·재가 9%</b>가 됩니다. 기초생활보장 의료급여 수급자는 0%입니다. 감경은 급여비용에만 적용되고 식대·침실료 같은 비급여는 그대로 냅니다.</div>
+    </details>
+
+    <details>
+      <summary>식대는 왜 보험이 안 되나요?</summary>
+      <div class="ans">시행규칙 제14조가 식사재료비, 상급침실(1·2인실) 추가비용, 이·미용비를 비급여로 정하고 있기 때문입니다. 조리원·영양사 인건비와 주방 운영비는 수가에 이미 들어 있어 따로 받을 수 없고, <b>순수 식재료비만</b> 별도입니다. 전국 요양원이 공단에 신고한 하루 식재료비 중앙값은 10,500원(30일 315,000원)이고, 서울은 12,000~14,000원 선입니다.</div>
+    </details>
+
+    <details>
+      <summary>1인실을 쓰면 얼마나 더 드나요?</summary>
+      <div class="ans">상급침실료는 전액 본인부담이고 시설이 자율로 정합니다. 2026년 공단 신고값 집계로 2인실은 월 중앙값 약 18만 원, 1인실은 약 30만 원이었습니다. 다만 시설 사정으로 1·2인실에 배정된 경우에는 받을 수 없고, 보호자가 원해서 쓸 때만 냅니다.</div>
+    </details>
+
+    <details>
+      <summary>주야간보호는 한도를 넘으면 어떻게 되나요?</summary>
+      <div class="ans">재가급여는 등급별 월 한도액(2026년 1등급 2,512,900원 ~ 인지지원 676,320원) 안에서만 본인부담률이 적용되고, 넘는 금액은 전액 본인부담입니다. 다만 <b>하루 8시간 이상을 월 15일 이상</b> 이용하면 1·2등급은 한도가 10%, 3~5등급은 20% 늘어납니다. 이 계산기는 그 증액까지 반영합니다.</div>
+    </details>
+
+    <details>
+      <summary>이 금액이 실제 청구서와 다른 이유는요?</summary>
+      <div class="ans">이 계산기는 기본 수가만 씁니다. 실제로는 공휴일 30%·야간 20% 가산, 입·퇴소 당일 50% 산정, 외박 50% 산정, 다른 재가급여와 합산한 한도, 시설별 비급여에 따라 달라집니다. 기저귀 같은 개인 물품과 병원 진료비는 포함되지 않습니다.</div>
+    </details>
+  </section>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-foot">
+    <strong>출처 및 기준</strong>
+    <ul>
+      <li>국민건강보험공단 노인장기요양보험, 「월 한도액 및 급여비용(2026.1.1. 기준)」 — <a href="https://www.longtermcare.or.kr/npbs/e/b/502/npeb502m01.web?menuId=npe0000002742" target="_blank" rel="noopener noreferrer">longtermcare.or.kr</a></li>
+      <li>「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」 보건복지부고시 제2025-247호(2026.1.1. 시행), 현행 제2026-189호(2026.10.1. 시행) 제13조·제31조·제44조·제74조 — <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">law.go.kr</a></li>
+      <li>「노인장기요양보험법」 제40조, 「장기요양 본인부담금 감경에 관한 고시」 — 감경 8%·12%·0% 기준</li>
+      <li>식재료비·상급침실료 기본값: 공단 장기요양기관 비급여 신고값 집계(2026년) 중앙값</li>
+    </ul>
+    <p class="disclaim">이 계산기는 공개된 고시 수가를 바탕으로 한 <b>참고용 추정치</b>이며, 공단·지자체·시설의 실제 청구액과 다를 수 있습니다. 비급여는 시설이 정하므로 입소 계약 전 해당 시설의 비급여 수가표를 확인하세요. 본 사이트는 요양기관을 운영하지 않으며, 상담 신청은 제휴 요양기관 연결을 위해 전달됩니다.</p>
+    <ul class="links">
+      <li><a href="privacy.html">개인정보 처리방침</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="https://www.longtermcare.or.kr" target="_blank" rel="noopener noreferrer">노인장기요양보험</a></li>
+      <li><a href="sitemap.xml">사이트맵</a></li>
+    </ul>
+    <p style="margin:14px 0 0">© 2026 요양원 비용 계산기 · 문의 <a href="mailto:help@example.com">help@example.com</a></p>
+  </footer>
+</div>
+
+<!-- ============================ 모바일 하단 바 ============================ -->
+<div class="peek" id="peek">
+  <div class="peek-in">
+    <div>
+      <div class="pl">보호자 월 부담</div>
+      <div class="pn" id="peekNum">0원</div>
+    </div>
+    <button type="button" class="alt" id="peekBtn">청구서</button>
+    <button type="button" data-open-consult>무료 상담</button>
+  </div>
+</div>
+
+<!-- ============================ 등급 체크 모달 ========================== -->
+<div class="modal" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="panel">
+    <button type="button" class="close" id="closeSheet" aria-label="닫기">×</button>
+    <h3 id="sheetTitle">등급을 모르겠다면</h3>
+    <p class="lead">아래 항목 중 <b>6개월 이상 도움이 필요했던 것</b>을 골라 보세요. 등급을 대신 판정하지는 않지만, 신청을 검토할 시점인지 가늠할 수 있습니다.</p>
+
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>식사 — 혼자서 식사를 마치기 어렵다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>화장실 — 가기, 옷 입고 벗기, 뒤처리를 도와야 한다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>씻기 — 목욕이나 세면을 혼자 하기 어렵다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>옷 입기 — 단추·지퍼를 혼자 채우기 어렵다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>이동 — 일어서고 방 안을 걷는 데 도움이 필요하다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>기억 — 약 복용이나 약속을 혼자 챙기기 어렵다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>판단 — 돈 계산이나 외출 판단이 어렵다</span></label>
+    <label class="consent" style="background:none;border:0;padding:8px 0"><input type="checkbox" data-chk> <span>행동 — 밤에 돌아다니거나 같은 말을 반복한다</span></label>
+
+    <div class="resultpanel" style="text-align:left;margin-top:10px"><div class="recap" id="chkResult">항목을 고르면 안내가 나옵니다.</div></div>
+
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>장기요양인정점수와 등급</caption>
+        <thead><tr><th>등급</th><th>인정점수</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><th>1등급</th><td>95점 이상</td><td>전적으로 도움 필요</td></tr>
+          <tr><th>2등급</th><td>75~95점</td><td>상당 부분 도움 필요</td></tr>
+          <tr><th>3등급</th><td>60~75점</td><td>부분적으로 도움 필요</td></tr>
+          <tr><th>4등급</th><td>51~60점</td><td>일정 부분 도움 필요</td></tr>
+          <tr><th>5등급</th><td>45~51점</td><td>치매 환자</td></tr>
+          <tr><th>인지지원</th><td>45점 미만</td><td>치매 환자</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button type="button" class="submit" id="useEstimate">등급 없이 3~5등급 기준으로 보기</button>
+    <p class="dis">등급은 공단 방문조사(52개 항목)와 의사소견서, 등급판정위원회 심의로 정해집니다. 여기서 고른 항목 수는 등급을 결정하지 않습니다.</p>
+  </div>
+</div>
+
+<!-- ============================ 상담 신청 모달 ========================== -->
+<div class="modal" id="consult" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+  <div class="panel">
+    <button type="button" class="close" id="closeConsult" aria-label="닫기">×</button>
+    <h3 id="consultTitle">무료 요양원 상담 신청</h3>
+    <p class="lead">희망 지역과 어르신 등급을 남겨주시면, 제휴 요양원 상담 담당자가 <b>비급여 포함 실제 견적</b>과 입소 가능 여부를 안내드립니다. 상담은 무료입니다.</p>
+
+    <form class="consult" id="consultForm" novalidate>
+      <div class="fgrid two">
+        <div>
+          <label class="f" for="cName">보호자 이름<span class="req">*</span></label>
+          <input class="input" id="cName" name="name" type="text" autocomplete="name" maxlength="20" placeholder="예: 홍길동">
+          <p class="err" id="errName" role="alert"></p>
+        </div>
+        <div>
+          <label class="f" for="cPhone">연락처<span class="req">*</span></label>
+          <input class="input" id="cPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+          <p class="err" id="errPhone" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="fgrid two" style="margin-top:12px">
+        <div>
+          <label class="f" for="cSido">희망 지역 · 시·도<span class="req">*</span></label>
+          <select class="select" id="cSido" name="sido"></select>
+          <p class="err" id="errSido" role="alert"></p>
+        </div>
+        <div>
+          <label class="f" for="cSigungu">시·군·구</label>
+          <select class="select" id="cSigungu" name="sigungu"></select>
+          <p class="err" id="errSigungu" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="glabel">어르신 장기요양등급<span class="req" style="color:var(--seal)">*</span></span>
+        <div class="chips" id="cGradeChips" role="group" aria-label="장기요양등급">
+          <button type="button" class="chip" data-ck="grade" data-cv="1">1등급</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="2">2등급</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="3">3등급</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="4">4등급</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="5">5등급</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="cog">인지지원</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="none">등급 없음</button>
+          <button type="button" class="chip" data-ck="grade" data-cv="unknown">잘 모름</button>
+        </div>
+        <p class="err" id="errGrade" role="alert"></p>
+      </div>
+
+      <div class="group">
+        <span class="glabel">희망 입소 시기<span class="req" style="color:var(--seal)">*</span></span>
+        <div class="chips" id="cWhenChips" role="group" aria-label="희망 입소 시기">
+          <button type="button" class="chip" data-ck="when" data-cv="asap">가능한 빨리</button>
+          <button type="button" class="chip" data-ck="when" data-cv="m1">1개월 이내</button>
+          <button type="button" class="chip" data-ck="when" data-cv="m3">1~3개월</button>
+          <button type="button" class="chip" data-ck="when" data-cv="later">3개월 이후</button>
+          <button type="button" class="chip" data-ck="when" data-cv="undecided">미정</button>
+        </div>
+        <p class="err" id="errWhen" role="alert"></p>
+      </div>
+
+      <div class="group">
+        <label class="f" for="cMemo">궁금한 점 (선택)</label>
+        <textarea class="textarea" id="cMemo" name="memo" maxlength="500" placeholder="예: 치매전담실이 있는 곳, 1인실 희망, 예산 월 80만 원 이하"></textarea>
+      </div>
+
+      <div class="summaryline" id="consultEstimate">계산 결과가 아직 없습니다. 위에서 계산하면 함께 전달됩니다.</div>
+
+      <label class="consent">
+        <input type="checkbox" id="cConsent" name="consent">
+        <span>상담 연결을 위해 <b>이름·연락처·희망 지역·등급</b>을 수집·이용하고, 제휴 요양기관에 제공하는 데 동의합니다. <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>을 확인했습니다. <span class="req" style="color:var(--seal)">*</span></span>
+      </label>
+      <p class="err" id="errConsent" role="alert"></p>
+
+      <!-- 스팸 방지용 허니팟: 사람에게는 보이지 않습니다 -->
+      <div class="hp" aria-hidden="true">
+        <label for="cCompany">회사명</label>
+        <input id="cCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="submit" id="cSubmit">무료 상담 신청하기</button>
+      <p class="dis" id="consultDis">신청 내용은 상담 목적으로만 사용되며, 상담 완료 후 1년간 보관 후 파기됩니다. 동의하지 않으시면 전화로 문의하실 수 있습니다.</p>
+    </form>
+
+    <div class="resultpanel" id="consultResult" hidden>
+      <div class="big" aria-hidden="true">✓</div>
+      <h4>상담 신청이 접수되었습니다</h4>
+      <p id="consultResultMsg">담당자가 영업일 기준 1일 이내에 연락드립니다.</p>
+      <div class="recap" id="consultRecap"></div>
+      <button type="button" class="btn-primary" id="consultDone" style="justify-content:center">계산으로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

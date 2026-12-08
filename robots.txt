@@ -1,0 +1,17 @@
+# robots.txt — 요양원 비용 계산기 2026
+# 배포 후 Sitemap 주소의 도메인을 실제 도메인으로 바꾸세요.
+
+User-agent: *
+Allow: /
+
+# 검색엔진별 (모두 허용)
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://alsgud1030.github.io/yoyang-cost-calculator/sitemap.xml

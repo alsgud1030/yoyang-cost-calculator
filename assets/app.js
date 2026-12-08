@@ -4,7 +4,7 @@
 
    ┌──────────────────────────────────────────────────────────────────────┐
    │  배포 전에 아래 CONFIG 값 2개만 채우면 됩니다.                        │
-   │   1) ADSENSE_CLIENT   : 애드센스 승인 후 ca-pub-... (없으면 광고 자리만)│
+   │   1) ADSENSE_CLIENT   : 게시자 ID ca-pub-... (설정 완료)              │
    │   2) REVERSE_GEOCODE_URL : 현재 위치 → 지역명 변환 (비우면 지도 링크만) │
    └──────────────────────────────────────────────────────────────────────┘
    ========================================================================= */
@@ -13,8 +13,8 @@
 
   /* ======================= 1. 설정 (CONFIG) ======================= */
   var CONFIG = {
-    /* [1] 구글 애드센스 — 승인 후 값 입력 */
-    ADSENSE_CLIENT: '',             // 예: 'ca-pub-1234567890123456'
+    /* [1] 구글 애드센스 — 게시자 ID */
+    ADSENSE_CLIENT: 'ca-pub-5286197749685813',   // 구글 애드센스 게시자 ID
     ADSENSE_SLOTS: {                // 광고 단위 ID (숫자 10자리)
       top: '',
       mid: '',
@@ -773,16 +773,19 @@
 
   /* ======================= 11. 광고 ======================= */
   function initAds() {
-    var slots = document.querySelectorAll('.adslot');
-    slots.forEach(function (slot) {
-      if (!CONFIG.SHOW_AD_PLACEHOLDER && !CONFIG.ADSENSE_CLIENT) slot.style.display = 'none';
-    });
-    if (!CONFIG.ADSENSE_CLIENT || !window.adsbygoogle) return;
-
     document.querySelectorAll('.adslot').forEach(function (slot) {
       var key = slot.getAttribute('data-ad');
-      var id = CONFIG.ADSENSE_SLOTS[key];
-      if (!id) return;
+      var id = key ? CONFIG.ADSENSE_SLOTS[key] : '';
+      if (CONFIG.ADSENSE_CLIENT && !id) {
+        /* 광고 단위 ID 미설정 → 수동 자리 숨김 (자동 광고가 배치를 맡음) */
+        slot.style.display = 'none';
+        return;
+      }
+      if (!CONFIG.ADSENSE_CLIENT) {
+        if (!CONFIG.SHOW_AD_PLACEHOLDER) slot.style.display = 'none';
+        return;
+      }
+      if (!window.adsbygoogle) return;
       slot.style.minHeight = '0';
       slot.style.border = '0';
       slot.style.padding = '0';

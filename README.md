@@ -50,15 +50,15 @@ python3 -m http.server 8080
 | 찾을 문자열 | 바꿀 값 | 들어 있는 파일 |
 |---|---|---|
 | `https://example.com` | 실제 도메인 (예: `https://yoyang-calc.kr`) | index.html, privacy.html, sitemap.xml, robots.txt |
-| `pub-0000000000000000` | 애드센스 게시자 ID | ads.txt |
+| `pub-5286197749685813` (적용 완료) | 애드센스 게시자 ID | ads.txt |
 | `help@example.com` | 운영 문의 메일 | index.html |
 | `[사업자명]` `[이름]` `[전화번호]` `[이메일]` 등 | 실제 사업자 정보 | privacy.html |
 
 ### 3-2. `assets/app.js` 상단 CONFIG
 
 ```js
-ADSENSE_CLIENT: '',    // 'ca-pub-...' (승인 후)
-ADSENSE_SLOTS: { mid: '', find: '', ... },
+ADSENSE_CLIENT: 'ca-pub-5286197749685813',   // 적용 완료
+ADSENSE_SLOTS: { mid: '', find: '', ... },   // 광고 단위 생성 후 ID 입력
 REVERSE_GEOCODE_URL: 'https://api.bigdatacloud.net/data/reverse-geocode-client',
 ```
 
@@ -66,8 +66,10 @@ REVERSE_GEOCODE_URL: 'https://api.bigdatacloud.net/data/reverse-geocode-client',
 
 1. 사이트를 먼저 배포하고 콘텐츠가 검색에 노출되게 합니다(도메인 + 10~20개 페이지 권장).
 2. 애드센스 가입 → 사이트 추가 → `ads.txt`의 pub ID를 실제 값으로 바꿔 루트에 업로드.
-3. 승인 후 `index.html` `<head>`의 주석 처리된 스크립트를 풀고 `ca-pub-...` 입력.
-4. `assets/app.js`의 `ADSENSE_CLIENT`와 `ADSENSE_SLOTS`를 채우면 광고 슬롯 3곳이 자동으로 `<ins class="adsbygoogle">`로 바뀝니다.
+3. 승인 후 `index.html`·`privacy.html` `<head>`에 `adsbygoogle.js?client=ca-pub-...` 스크립트를 넣습니다.
+4. `assets/app.js`의 `ADSENSE_CLIENT`를 채우면 자동 광고가 동작합니다. 개별 광고 단위를 만들었다면 `ADSENSE_SLOTS`에 ID를 넣어 슬롯 3곳을 `<ins class="adsbygoogle">`로 교체할 수 있습니다(미설정 시 점선 자리는 자동으로 숨겨집니다).
+
+> **2026-12-08 적용 완료**: 게시자 ID `pub-5286197749685813` / `ca-pub-5286197749685813` 반영 (head 스크립트, `ads.txt`, `CONFIG.ADSENSE_CLIENT`). 광고 단위 ID는 미발급.
 
 광고 없이 제휴 배너만 쓸 경우: `index.html`의 `<aside class="adslot">` 안 `data-ad-body` 부분을 `<a href="제휴링크" rel="noopener sponsored"><img ...></a>`로 교체하고, `CONFIG.ADSENSE_CLIENT`는 비워 두세요.
 

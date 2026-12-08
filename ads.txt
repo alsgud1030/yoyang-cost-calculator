@@ -1,8 +1,6 @@
-# ads.txt — 구글 애드센스 승인 후 사용
-# 1) 아래 pub-0000000000000000 을 실제 게시자 ID로 바꿉니다. (예: pub-1234567890123456)
-# 2) 사이트 루트(https://내도메인/ads.txt)에 그대로 올립니다.
-# 3) 애드센스 > 사이트 > ads.txt 상태에서 "승인됨"으로 바뀌는지 확인합니다.
+# ads.txt — 구글 애드센스 (게시자 ID pub-5286197749685813)
+# 사이트 루트(https://alsgud1030.github.io/yoyang-cost-calculator/ads.txt)에서 바로 제공됩니다.
 #
 # 형식: <광고 시스템 도메인>, <게시자 ID>, <관계>, <인증 기관 ID>
 
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-5286197749685813, DIRECT, f08c47fec0942fa0

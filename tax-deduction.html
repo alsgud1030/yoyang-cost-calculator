@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>간병비·요양비 연말정산 2026 | 의료비·장애인 세액공제 계산</title>
+<meta name="description" content="노인장기요양 본인부담금은 의료비 세액공제 대상입니다. 공제 가능·불가능 항목을 정리하고, 총급여와 요양비로 예상 절세액을 계산합니다. 식대·상급침실·간병비는 공제 불가.">
+<meta name="keywords" content="간병비 연말정산,요양비 의료비 공제,노인장기요양 본인부담금 세액공제,장애인 세액공제,의료비 3% 15%,요양원 식대 공제">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://alsgud1030.github.io/yoyang-cost-calculator/tax-deduction.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6B4E'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='700' fill='%23FFFDF7' text-anchor='middle'%3E%EC%9A%94%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181A" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="요양원 비용 계산기 2026">
+<meta property="og:title" content="간병비·요양비 연말정산 2026">
+<meta property="og:description" content="요양원 본인부담금은 공제되고 식대·간병비는 공제되지 않습니다. 예상 절세액을 계산해 보세요.">
+<meta property="og:url" content="https://alsgud1030.github.io/yoyang-cost-calculator/tax-deduction.html">
+<meta property="og:image" content="https://alsgud1030.github.io/yoyang-cost-calculator/assets/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css?v=2026-12-08d">
+<link rel="stylesheet" href="assets/guide.css?v=2026-12-08d">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5286197749685813" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"요양원 비용 계산기","item":"https://alsgud1030.github.io/yoyang-cost-calculator/"},
+{"@type":"ListItem","position":2,"name":"간병비·요양비 연말정산","item":"https://alsgud1030.github.io/yoyang-cost-calculator/tax-deduction.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">요</span><span>요양원 비용 계산기 <small>2026</small></span></a>
+    <nav class="topnav" aria-label="주요 페이지">
+      <a href="./">비용 계산</a>
+      <a href="home-care-calc.html">재가급여</a>
+      <a href="grade-self-check.html">등급 자가진단</a>
+      <a href="reduction-check.html">감경 확인</a>
+      <a href="welfare-equipment.html">복지용구</a>
+      <a href="index.html#guides">전체 가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치">
+    <a href="./">요양원 비용 계산기</a><span class="sep">›</span><span class="here">연말정산</span>
+  </nav>
+
+  <section class="hero guide">
+    <div class="eyebrow"><span>연말정산</span><i></i><span>의료비 세액공제</span><i></i><span>장애인 공제</span></div>
+    <h1>요양원비,<br><em>얼마나 돌려받을까</em></h1>
+    <p class="lede">노인장기요양보험 <b>급여 본인부담금</b>은 의료비 세액공제 대상입니다. 하지만 <b>식사재료비·상급침실료·간병비</b>는 공제되지 않습니다. 무엇이 공제되는지 먼저 확인하세요.</p>
+    <div class="tagrow">
+      <span class="tag">총급여 3% 초과분</span>
+      <span class="tag blue">65세 이상 한도 없음</span>
+      <span class="tag cau">간병비 공제 불가</span>
+    </div>
+  </section>
+
+  <section class="calc" aria-labelledby="calcTitle">
+    <div class="calc-head">
+      <span class="n" aria-hidden="true">계</span>
+      <div>
+        <h2 id="calcTitle">예상 절세액 계산</h2>
+        <p>부모님을 기본공제대상자로 올리고 직접 낸 의료비를 기준으로 계산합니다.</p>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div>
+        <div class="field">
+          <div class="flabel"><span class="num">01</span><span class="txt">내 총급여액</span></div>
+          <div class="moneyrow" style="max-width:260px">
+            <input id="gross" type="number" inputmode="numeric" min="0" step="1000000" value="50000000" aria-label="연간 총급여액">
+            <span>원 / 연</span>
+          </div>
+          <p class="note">의료비는 총급여의 3%를 넘는 금액부터 공제됩니다. 총급여 5,000만 원이면 150만 원까지는 공제 대상이 아닙니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel"><span class="num">02</span><span class="txt">연간 장기요양 본인부담금</span></div>
+          <div class="moneyrow" style="max-width:260px">
+            <input id="ltc" type="number" inputmode="numeric" min="0" step="100000" value="3000000" aria-label="연간 노인장기요양 급여 본인부담금">
+            <span>원 / 연</span>
+          </div>
+          <p class="note">장기요양기관이 발급한 <b>장기요양급여비 납부확인서의 ⑦ 소득공제 대상액</b>(법정 본인부담금)입니다. 비급여는 제외된 금액입니다.</p>
+          <label class="toggle" style="margin-top:8px"><input type="checkbox" id="ltcSenior" checked><span class="track"></span><span>수급자가 65세 이상입니다 (의료비 한도 없음)</span></label>
+        </div>
+
+        <div class="field">
+          <div class="flabel"><span class="num">03</span><span class="txt">65세 이상·장애인 의료비</span><span class="hint">한도 없음</span></div>
+          <div class="moneyrow" style="max-width:260px">
+            <input id="senior" type="number" inputmode="numeric" min="0" step="100000" value="0" aria-label="65세 이상 또는 장애인 의료비">
+            <span>원 / 연</span>
+          </div>
+          <p class="note">부모님이 65세 이상이면 그분의 의료비는 700만 원 한도가 적용되지 않습니다. 장기요양 본인부담금도 여기에 해당합니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel"><span class="num">04</span><span class="txt">일반 부양가족 의료비</span><span class="hint">700만 원 한도</span></div>
+          <div class="moneyrow" style="max-width:260px">
+            <input id="general" type="number" inputmode="numeric" min="0" step="100000" value="0" aria-label="일반 부양가족 의료비">
+            <span>원 / 연</span>
+          </div>
+          <p class="note">65세 미만이고 장애인이 아닌 배우자·자녀 등의 의료비입니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel"><span class="num">05</span><span class="txt">장애인 공제</span></div>
+          <label class="toggle"><input type="checkbox" id="disabled"><span class="track"></span><span>부모님이 세법상 장애인입니다 (장애인등록 또는 의사 인정)</span></label>
+          <div class="inrow" style="margin-top:10px">
+            <div class="moneyrow" style="max-width:230px"><input id="ins" type="number" min="0" step="10000" value="0" aria-label="장애인전용 보장성보험료"><span>원 보험료</span></div>
+            <select class="select" id="marginal" aria-label="한계세율" style="max-width:190px">
+              <option value="0.06">한계세율 6%</option>
+              <option value="0.15" selected>15%</option>
+              <option value="0.24">24%</option>
+              <option value="0.35">35%</option>
+              <option value="0.38">38%</option>
+              <option value="0.40">40%</option>
+              <option value="0.42">42%</option>
+              <option value="0.45">45%</option>
+            </select>
+          </div>
+          <p class="note">장애인전용 보장성보험료는 연 100만 원까지 15% 세액공제됩니다. 장애인 추가공제 200만 원은 소득공제라 한계세율을 곱해 절세 효과를 가늠합니다.</p>
+        </div>
+      </div>
+
+      <div class="rescol">
+        <section class="res" id="res" aria-label="예상 절세액">
+          <div class="rhead"><div class="k">Tax credit</div><h3>예상 절세액</h3></div>
+          <div class="body" id="resBody"></div>
+          <div class="total" id="resTotal"></div>
+          <div class="rfoot" id="resFoot"></div>
+        </section>
+        <p class="resnote">실제 환급액은 다른 소득공제·세액공제, 산출세액, 지방소득세에 따라 달라집니다. <b>참고용 추정</b>입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">01</span>공제 가능 vs 불가능</h2>
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>노인장기요양·요양병원 비용의 의료비 세액공제</caption>
+        <thead><tr><th>항목</th><th>공제</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><th>장기요양 급여 본인부담금</th><td>가능</td><td>노인장기요양보험법 제40조제1항·제2항제3호에 따라 실제 낸 법정 본인부담금</td></tr>
+          <tr><th>장기요양 월 한도 초과분</th><td>가능</td><td>제40조제2항제3호에 포함</td></tr>
+          <tr><th>식사재료비(식대)</th><td>불가</td><td>비급여. 납부확인서 ⑦ 소득공제 대상액에서 제외</td></tr>
+          <tr><th>상급침실료(1·2인실)</th><td>불가</td><td>비급여</td></tr>
+          <tr><th>이·미용비</th><td>불가</td><td>비급여</td></tr>
+          <tr><th>간병비(요양병원·개인 간병)</th><td>불가</td><td>국세청은 간병인 소개는 의료보건용역 직접 지출로 보지 않음</td></tr>
+          <tr><th>요양병원 진료비 본인부담</th><td>가능</td><td>건강보험 급여 본인부담</td></tr>
+          <tr><th>요양병원 식대</th><td>원칙 불가</td><td>의료기관에 의료비에 포함해 낸 경우에만 가능</td></tr>
+          <tr><th>장애인 보장구·의료기기</th><td>가능</td><td>의사 처방에 따른 구입·임차비</td></tr>
+          <tr><th>장애인활동지원 본인부담금</th><td>가능</td><td>2024.1.1. 지출분부터</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblnote">장기요양기관은 매년 국세청에 의료비 자료를 제출합니다. 시설이 제출하지 않았거나 누락됐다면 납부확인서로 직접 확인해 연말정산에 반영하세요.</p>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">02</span>의료비 세액공제 구조</h2>
+    <ul>
+      <li><b>기본</b> — 총급여의 3%를 넘는 의료비 × 15%. 일반 부양가족 의료비는 연 700만 원 한도입니다.</li>
+      <li><b>한도 없음</b> — 본인, 6세 이하, 65세 이상, 장애인, 건강보험 산정특례자, 난임시술비, 미숙아·선천성이상아 의료비. 다만 일반 의료비가 3%에 못 미치면 그 부족분을 먼저 뺍니다.</li>
+      <li><b>공제율</b> — 난임시술 30%, 미숙아·선천성이상아 20%, 나머지 15%.</li>
+      <li><b>대상자</b> — 근로자가 기본공제대상자를 위해 직접 낸 의료비. 부모님이 소득·나이 요건을 못 채워 기본공제를 못 받아도, 생계를 같이 하며 직접 냈다면 의료비 공제는 가능합니다.</li>
+      <li><b>제외</b> — 실손보험금으로 보전받은 금액, 본인부담상한제 사후환급금, 미용·성형, 건강기능식품, 간병비.</li>
+    </ul>
+    <div class="callout green">
+      <div class="ct">핵심</div>
+      요양원 2등급·일반 20%라면 월 급여 본인부담은 518,040원, 1년이면 621만 원가량입니다. 여기에 식대 월 31만 원을 더하면 총지출은 커지지만, <b>공제 대상은 급여 본인부담금뿐</b>입니다. 납부확인서에서 ⑦번 금액을 확인하세요.
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">03</span>장애인 공제 한눈에</h2>
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>세법상 장애인 관련 공제 (2026년 귀속)</caption>
+        <thead><tr><th>항목</th><th>금액·비율</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><th>기본공제</th><td>150만 원 소득공제</td><td>나이 요건 없음(소득 요건은 있음)</td></tr>
+          <tr><th>장애인 추가공제</th><td>200만 원 소득공제</td><td>1명당, 70세 이상 경로우대 100만 원과 중복 가능</td></tr>
+          <tr><th>의료비 세액공제</th><td>15%, 한도 없음</td><td>총급여 3% 초과분부터</td></tr>
+          <tr><th>장애인전용 보장성보험료</th><td>15%, 연 100만 원</td><td>일반 보장성보험 12%·100만 원과 별도</td></tr>
+          <tr><th>장애인 특수교육비</th><td>15%, 한도 없음</td><td>사회복지시설·발달재활서비스 기관 등</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>세법상 장애인은 장애인복지법 등록 장애인만이 아닙니다. 국가유공자 상이자, 의사가 일상생활에 지장이 있다고 인정한 중증·희귀난치질환자도 포함됩니다. 장애인등록증이나 의사가 발급한 장애인증명서로 증빙합니다.</p>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">04</span>놓친 공제 되찾기</h2>
+    <ul>
+      <li>국세청 홈택스 연말정산 간소화에서 장기요양기관 자료가 올라왔는지 확인합니다.</li>
+      <li>자료가 없으면 시설에 <b>장기요양급여비 납부확인서</b>를 요청해 직접 첨부합니다.</li>
+      <li>이미 지난 연도에 빠뜨렸다면 <b>경정청구</b>로 5년 이내 환급을 신청할 수 있습니다.</li>
+      <li>부모님을 형제가 나눠 부양했다면, 실제로 의료비를 낸 사람이 공제받습니다. 누구 몫으로 올릴지 미리 정리하세요.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details open>
+      <summary>요양원 식대도 의료비로 공제되나요?</summary>
+      <div class="ans">아닙니다. 식사재료비는 비급여라 의료비 세액공제 대상이 아닙니다. 장기요양급여비 납부확인서에도 ⑦ 소득공제 대상액은 급여 항목의 법정 본인부담금만으로 표시되고, 비급여(식사재료비·상급침실이용료·이미용비)는 제외됩니다.</div>
+    </details>
+    <details>
+      <summary>요양병원 간병비는 공제되나요?</summary>
+      <div class="ans">공제되지 않습니다. 국세청은 의료기관이 간병인을 소개하는 역할만 하고 간병인에 대한 지출은 의료보건용역에 대한 직접 지출로 보지 않습니다. 의료비 영수증에 간병비가 포함돼 있어도 그 금액은 빼고 공제해야 합니다.</div>
+    </details>
+    <details>
+      <summary>부모님이 소득이 있어도 공제받을 수 있나요?</summary>
+      <div class="ans">의료비 세액공제는 기본공제대상자에 대해 나이·소득 제한을 받지 않습니다. 생계를 같이 하는 부모님이 소득 요건을 못 채워 기본공제를 못 받아도, 근로자가 직접 낸 의료비라면 공제할 수 있습니다. 다만 부모님이 다른 사람의 기본공제대상자인 경우에는 그 사람이 공제합니다.</div>
+    </details>
+    <details>
+      <summary>3% 기준은 어떻게 적용되나요?</summary>
+      <div class="ans">총급여의 3%를 넘는 의료비부터 공제합니다. 일반 의료비가 3%에 못 미치면 그 부족분을 65세 이상·장애인 등 한도 없는 의료비에서 먼저 빼고 계산합니다. 총급여 5,000만 원, 장기요양 본인부담 300만 원이면 (300만−150만)×15% = 22만 5,000원이 세액공제됩니다.</div>
+    </details>
+    <details>
+      <summary>감경받아 본인부담이 줄면 공제액도 줄어드나요?</summary>
+      <div class="ans">그렇습니다. 의료비 공제는 실제로 낸 금액을 기준으로 하므로, 감경으로 본인부담금이 줄면 공제 대상 금액도 줄어듭니다. 대신 현금으로 내는 돈이 줄어드는 효과가 훨씬 큽니다.</div>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 계산기·가이드</h2>
+    <div class="rgrid">
+      <a class="rlink" href="./"><span class="rn">요</span><span><span class="rt">요양원 비용 계산기</span><span class="rd">연간 본인부담금 확인</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="reduction-check.html"><span class="rn">감</span><span><span class="rt">본인부담금 감경 판별기</span><span class="rd">공제 대상 금액이 줄어드는 대신 현금 부담 감소</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="care-comparison.html"><span class="rn">비</span><span><span class="rt">요양원·요양병원 비교</span><span class="rd">간병비가 공제되지 않는 이유</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="welfare-equipment.html"><span class="rn">복</span><span><span class="rt">복지용구 연 160만 원</span><span class="rd">장애인 보장구 공제와 별개</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="basic-pension-calc.html"><span class="rn">연</span><span><span class="rt">기초연금 모의계산</span><span class="rd">노후 소득 확인</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="index.html#guides"><span class="rn">전</span><span><span class="rt">계산기·가이드 전체 보기</span><span class="rd">10개 페이지 한눈에</span></span><span class="ra">→</span></a>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <strong>출처 및 기준</strong>
+    <ul class="src">
+      <li>「소득세법」 제59조의4 제2항, 같은 법 시행령 제118조의5 제1항제6호 — 장기요양급여 본인부담금 의료비 공제</li>
+      <li>국세청 「연말정산 종합 안내」 의료비·보험료 세액공제, 2026년 귀속 기준 — <a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">nts.go.kr</a></li>
+      <li>「노인장기요양보험법 시행규칙」 별지 제25호서식 장기요양급여비 납부확인서 — 비급여는 소득공제 대상 제외</li>
+      <li>국세상담센터 의료비 공제 안내 — 간병비·환자식대 공제 여부</li>
+    </ul>
+    <p class="disclaim">이 계산기는 공개된 세법·국세청 안내를 바탕으로 한 <b>참고용 추정</b>입니다. 실제 공제·환급액은 개인의 소득·공제 항목에 따라 달라지므로 세무 전문가나 국세청(126)에 확인하세요.</p>
+    <ul class="links">
+      <li><a href="./">요양원 비용 계산기</a></li>
+      <li><a href="index.html#guides">계산기·가이드 전체</a></li>
+      <li><a href="privacy.html">개인정보 처리방침</a></li>
+      <li><a href="sitemap.xml">사이트맵</a></li>
+    </ul>
+    <p style="margin:14px 0 0">© 2026 요양원 비용 계산기 · 운영 성민형 · 문의 <a href="mailto:alsgud1030@naver.com">alsgud1030@naver.com</a></p>
+  </footer>
+</main>
+
+<script src="assets/calc.js?v=2026-12-08d" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var Y = window.YC;
+  var state = { disabled: false, ltcSenior: true };
+
+  ['gross', 'ltc', 'senior', 'general', 'ins', 'marginal'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', paint);
+    el.addEventListener('change', paint);
+  });
+  document.getElementById('disabled').addEventListener('change', function (e) { state.disabled = e.target.checked; paint(); });
+  document.getElementById('ltcSenior').addEventListener('change', function (e) { state.ltcSenior = e.target.checked; paint(); });
+
+  function paint() {
+    var r = Y.tax({
+      gross: document.getElementById('gross').value,
+      ltc: document.getElementById('ltc').value,
+      ltcNoLimit: state.ltcSenior,
+      seniorMedical: document.getElementById('senior').value,
+      generalMedical: document.getElementById('general').value,
+      disabled: state.disabled,
+      disabilityInsurance: document.getElementById('ins').value,
+      marginalRate: document.getElementById('marginal').value
+    });
+    var rows = [];
+    rows.push(row('의료비 합계', Y.won(r.ltc + r.senior + r.general)));
+    rows.push(row('3% 기준액 (차감)', '−' + Y.won(r.threshold)));
+    rows.push(row('공제 대상 의료비', Y.won(r.base)));
+    rows.push(row('의료비 세액공제 (15%)', Y.won(r.credit)));
+    if (r.insCredit > 0) rows.push(row('장애인전용보험료 공제', Y.won(r.insCredit)));
+    if (r.addSaving > 0) rows.push(row('장애인 추가공제 효과', Y.won(r.addSaving)));
+    document.getElementById('resBody').innerHTML = rows.join('');
+    document.getElementById('resTotal').innerHTML = '<div class="tl">예상 절세액 (연)</div><div class="tn">' + Y.won(r.totalSaving) + '</div><div class="ts">의료비 공제 ' + Y.won(r.credit) + ' 포함 · 월 환산 약 ' + Y.won(r.totalSaving / 12) + '</div>';
+    document.getElementById('resFoot').innerHTML = (r.noLimit > 0
+      ? '65세 이상·장애인 의료비 ' + Y.won(r.noLimit) + '은 700만 원 한도 없이 반영했습니다. 간병비·식대는 넣지 마세요.'
+      : '일반 의료비만 있으면 연 700만 원 한도가 적용됩니다.') + (state.ltcSenior ? '' : ' 수급자가 65세 미만이라 장기요양 본인부담금을 일반 의료비로 계산했습니다.');
+  }
+  function row(label, value) {
+    return '<div class="rrow"><span class="lb">' + label + '</span><span class="dot"></span><span class="vl">' + value + '</span></div>';
+  }
+  paint();
+});
+</script>
+</body>
+</html>

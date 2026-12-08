@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>방문요양·주야간보호 비용 계산기 2026 | 재가급여 월 본인부담</title>
+<meta name="description" content="2026년 재가급여 월 한도액과 방문요양·주야간보호 수가로 한 달 본인부담금을 계산합니다. 15%·9%·6% 감경, 8시간 15일 이상 한도 증액, 한도 초과분까지 반영.">
+<meta name="keywords" content="방문요양 비용,주야간보호 비용 계산기,재가급여 월 한도액,방문요양 수가 2026,주야간보호 수가,노인장기요양 본인부담금">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://alsgud1030.github.io/yoyang-cost-calculator/home-care-calc.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6B4E'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='700' fill='%23FFFDF7' text-anchor='middle'%3E%EC%9A%94%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181A" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="요양원 비용 계산기 2026">
+<meta property="og:title" content="방문요양·주야간보호 비용 계산기 2026">
+<meta property="og:description" content="집에서 받는 돌봄, 한 달에 얼마일까. 2026년 재가급여 수가와 월 한도액으로 계산합니다.">
+<meta property="og:url" content="https://alsgud1030.github.io/yoyang-cost-calculator/home-care-calc.html">
+<meta property="og:image" content="https://alsgud1030.github.io/yoyang-cost-calculator/assets/og-cover.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css?v=2026-12-08d">
+<link rel="stylesheet" href="assets/guide.css?v=2026-12-08d">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5286197749685813" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"요양원 비용 계산기","item":"https://alsgud1030.github.io/yoyang-cost-calculator/"},
+{"@type":"ListItem","position":2,"name":"방문요양·주야간보호 비용 계산기","item":"https://alsgud1030.github.io/yoyang-cost-calculator/home-care-calc.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="bar">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">요</span><span>요양원 비용 계산기 <small>2026</small></span></a>
+    <nav class="topnav" aria-label="주요 페이지">
+      <a href="./">비용 계산</a>
+      <a href="home-care-calc.html" aria-current="page">재가급여</a>
+      <a href="grade-self-check.html">등급 자가진단</a>
+      <a href="reduction-check.html">감경 확인</a>
+      <a href="welfare-equipment.html">복지용구</a>
+      <a href="index.html#guides">전체 가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치">
+    <a href="./">요양원 비용 계산기</a><span class="sep">›</span><span class="here">방문요양·주야간보호 비용</span>
+  </nav>
+
+  <section class="hero guide">
+    <div class="eyebrow"><span>재가급여</span><i></i><span>2026년 수가</span><i></i><span>월 한도 반영</span></div>
+    <h1>집에서 받는 돌봄,<br><em>한 달에 얼마</em>일까</h1>
+    <p class="lede">방문요양과 주야간보호는 <b>등급별 월 한도액</b> 안에서 급여비용의 15%(감경 9%·6%)만 냅니다. 한도를 넘으면 넘는 금액은 전액 본인부담입니다. 2026년 1월 1일 시행 수가로 계산합니다.</p>
+    <div class="tagrow">
+      <span class="tag">2026년 고시 수가</span>
+      <span class="tag blue">월 한도액 반영</span>
+      <span class="tag cau">참고용 계산</span>
+    </div>
+  </section>
+
+  <section class="calc" aria-labelledby="calcTitle">
+    <div class="calc-head">
+      <span class="n" aria-hidden="true">계</span>
+      <div>
+        <h2 id="calcTitle">재가급여 월 비용 계산</h2>
+        <p>이용할 급여와 횟수를 고르면 월 본인부담금이 바로 나옵니다.</p>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div>
+        <div class="field">
+          <div class="flabel"><span class="num">01</span><span class="txt">장기요양등급</span></div>
+          <div class="chips" data-group="grade">
+            <button type="button" class="chip" data-v="1" aria-pressed="false">1등급</button>
+            <button type="button" class="chip" data-v="2" aria-pressed="false">2등급</button>
+            <button type="button" class="chip" data-v="3" aria-pressed="true">3등급</button>
+            <button type="button" class="chip" data-v="4" aria-pressed="false">4등급</button>
+            <button type="button" class="chip" data-v="5" aria-pressed="false">5등급</button>
+            <button type="button" class="chip" data-v="cog" aria-pressed="false">인지지원</button>
+          </div>
+          <p class="note" id="gradeNote">등급은 월 한도액을 정합니다. 3~5등급도 주야간보호는 이용할 수 있습니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="flabel"><span class="num">02</span><span class="txt">본인부담 구분</span></div>
+          <div class="chips" data-group="copay">
+            <button type="button" class="chip" data-v="normal" aria-pressed="true">일반 <small>15%</small></button>
+            <button type="button" class="chip" data-v="r40" aria-pressed="false">40% 감경 <small>9%</small></button>
+            <button type="button" class="chip" data-v="r60" aria-pressed="false">60% 감경 <small>6%</small></button>
+            <button type="button" class="chip" data-v="free" aria-pressed="false">기초수급 <small>0%</small></button>
+          </div>
+          <p class="note">감경 여부가 확실하지 않으면 <a href="reduction-check.html">감경 대상 판별기</a>로 먼저 확인하세요.</p>
+        </div>
+
+        <div class="field" id="visitField">
+          <div class="flabel">
+            <span class="num">03</span><span class="txt">방문요양 — 1회 시간</span>
+            <span class="hint">요양보호사가 집에 도착한 때부터</span>
+          </div>
+          <div class="chips" data-group="visit">
+            <button type="button" class="chip" data-v="30" aria-pressed="false">30분</button>
+            <button type="button" class="chip" data-v="60" aria-pressed="true">60분</button>
+            <button type="button" class="chip" data-v="90" aria-pressed="false">90분</button>
+            <button type="button" class="chip" data-v="120" aria-pressed="false">120분</button>
+            <button type="button" class="chip" data-v="150" aria-pressed="false">150분</button>
+            <button type="button" class="chip" data-v="180" aria-pressed="false">180분</button>
+            <button type="button" class="chip" data-v="210" aria-pressed="false">210분</button>
+            <button type="button" class="chip" data-v="240" aria-pressed="false">240분</button>
+          </div>
+          <div class="stepper" style="margin-top:10px">
+            <div class="box">
+              <button type="button" data-step="visitCount" data-delta="-1" aria-label="방문 횟수 줄이기">−</button>
+              <input id="visitCount" type="number" inputmode="numeric" min="0" max="93" value="20" aria-label="한 달 방문요양 횟수">
+              <button type="button" data-step="visitCount" data-delta="1" aria-label="방문 횟수 늘리기">+</button>
+            </div>
+            <span class="unit">회 / 한 달</span>
+          </div>
+          <p class="note" id="visitNote">1일 3회까지 산정할 수 있고, 방문 간격은 2시간 이상이어야 합니다.</p>
+        </div>
+
+        <div class="field" id="daycareField">
+          <div class="flabel">
+            <span class="num">04</span><span class="txt">주야간보호 — 하루 이용 시간</span>
+          </div>
+          <div class="chips" data-group="daycare">
+            <button type="button" class="chip" data-v="-1" aria-pressed="true">이용 안 함</button>
+            <button type="button" class="chip" data-v="0" aria-pressed="false">3~6시간</button>
+            <button type="button" class="chip" data-v="1" aria-pressed="false">6~8시간</button>
+            <button type="button" class="chip" data-v="2" aria-pressed="false">8~10시간</button>
+            <button type="button" class="chip" data-v="3" aria-pressed="false">10~13시간</button>
+            <button type="button" class="chip" data-v="4" aria-pressed="false">13시간 초과</button>
+          </div>
+          <div class="stepper" style="margin-top:10px">
+            <div class="box">
+              <button type="button" data-step="daycareDays" data-delta="-1" aria-label="주야간보호 일수 줄이기">−</button>
+              <input id="daycareDays" type="number" inputmode="numeric" min="0" max="31" value="0" aria-label="한 달 주야간보호 이용 일수">
+              <button type="button" data-step="daycareDays" data-delta="1" aria-label="주야간보호 일수 늘리기">+</button>
+            </div>
+            <span class="unit">일 / 한 달</span>
+          </div>
+          <label class="toggle" style="margin-top:12px">
+            <input type="checkbox" id="dementia">
+            <span class="track"></span>
+            <span>주야간보호 치매전담실 이용 (8시간 이상·월 15일 이상이면 한도 50% 추가)</span>
+          </label>
+          <p class="note">하루 8시간 이상을 월 15일 이상 이용하면 1·2등급은 한도가 10%, 3~5등급은 20% 늘어납니다. 계산에 자동 반영됩니다.</p>
+        </div>
+      </div>
+
+      <div class="rescol">
+        <section class="res" id="res" aria-label="월 예상 본인부담">
+          <div class="rhead">
+            <div class="k">Monthly estimate</div>
+            <h3>월 예상 본인부담</h3>
+          </div>
+          <div class="body" id="resBody"></div>
+          <div class="usage">
+            <div class="ul"><span>월 한도 사용률</span><span id="usageTxt">0%</span></div>
+            <div class="track"><i id="usageBar" style="width:0%"></i></div>
+          </div>
+          <div class="rfoot" id="resFoot">비급여(식사재료비 등)와 가산은 포함되지 않습니다.</div>
+        </section>
+        <p class="resnote"><b>참고용 계산입니다.</b> 실제 청구액은 공단 심사, 가산(일요일·심야·유급휴일), 원거리교통비, 기관별 비급여에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">01</span>2026년 재가급여 월 한도액</h2>
+    <p class="sub">방문요양·방문목욕·방문간호·주야간보호·단기보호를 합쳐 이 금액 안에서 이용합니다. 복지용구는 이 한도와 별도입니다.</p>
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>재가급여 월 한도액 (2026.1.1. 기준, 원)</caption>
+        <thead><tr><th>등급</th><th>월 한도액</th><th>15% 전액 이용 시</th><th>9%</th><th>6%</th></tr></thead>
+        <tbody>
+          <tr><th>1등급</th><td>2,512,900</td><td>376,935</td><td>226,161</td><td>150,774</td></tr>
+          <tr><th>2등급</th><td>2,331,200</td><td>349,680</td><td>209,808</td><td>139,872</td></tr>
+          <tr><th>3등급</th><td>1,528,200</td><td>229,230</td><td>137,538</td><td>91,692</td></tr>
+          <tr><th>4등급</th><td>1,409,700</td><td>211,455</td><td>126,873</td><td>84,582</td></tr>
+          <tr><th>5등급</th><td>1,208,900</td><td>181,335</td><td>108,801</td><td>72,534</td></tr>
+          <tr><th>인지지원</th><td>676,320</td><td>101,448</td><td>60,869</td><td>40,579</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblnote">월 한도액에 포함되지 않는 비용: 방문요양·방문간호 원거리교통비, 1·2등급 중증 수급자 가산, 주야간보호 이동서비스비, 목욕서비스 가산금, 의사소견서 발급비 등.</p>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">02</span>방문요양 1회 수가</h2>
+    <p class="sub">등급과 관계없이 1회 방문의 급여제공시간으로 정해집니다. 210분·240분 이상은 원칙적으로 1·2등급만 1일 1회 산정합니다.</p>
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>방문요양 급여비용 (2026년, 1회 방문당)</caption>
+        <thead><tr><th>분류</th><th>급여제공시간</th><th>급여비용</th><th>본인부담 15%</th></tr></thead>
+        <tbody>
+          <tr><th>가-1</th><td>30분 이상</td><td>17,450</td><td>2,618</td></tr>
+          <tr><th>가-2</th><td>60분 이상</td><td>25,320</td><td>3,798</td></tr>
+          <tr><th>가-3</th><td>90분 이상</td><td>34,120</td><td>5,118</td></tr>
+          <tr><th>가-4</th><td>120분 이상</td><td>43,430</td><td>6,515</td></tr>
+          <tr><th>가-5</th><td>150분 이상</td><td>50,640</td><td>7,596</td></tr>
+          <tr><th>가-6</th><td>180분 이상</td><td>57,020</td><td>8,553</td></tr>
+          <tr><th>가-7</th><td>210분 이상</td><td>63,530</td><td>9,530</td></tr>
+          <tr><th>가-8</th><td>240분 이상</td><td>70,080</td><td>10,512</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblnote">표의 본인부담은 급여비용에 15%를 곱해 반올림한 참고값입니다. 실제로는 월 합계에 비율을 적용해 정산합니다.</p>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">03</span>주야간보호 1일 수가</h2>
+    <div class="tablewrap">
+      <table class="rate">
+        <caption>주·야간보호 급여비용 (2026년, 1일당, 원)</caption>
+        <thead><tr><th>등급</th><th>3~6시간</th><th>6~8시간</th><th>8~10시간</th><th>10~13시간</th><th>13시간 초과</th></tr></thead>
+        <tbody>
+          <tr><th>1등급</th><td>41,820</td><td>56,060</td><td>69,730</td><td>76,820</td><td>82,370</td></tr>
+          <tr><th>2등급</th><td>38,720</td><td>51,930</td><td>64,590</td><td>71,160</td><td>76,310</td></tr>
+          <tr><th>3등급</th><td>35,740</td><td>47,940</td><td>59,640</td><td>65,750</td><td>70,500</td></tr>
+          <tr><th>4등급</th><td>34,120</td><td>46,300</td><td>58,010</td><td>64,090</td><td>68,860</td></tr>
+          <tr><th>5등급</th><td>32,490</td><td>44,650</td><td>56,360</td><td>62,460</td><td>67,240</td></tr>
+          <tr><th>인지지원</th><td>32,490</td><td>44,650</td><td>56,360</td><td>56,360</td><td>56,360</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tblnote">3시간 미만 이용은 3~6시간 수가의 80%를 산정합니다. 18시 이후 22시 이전 이용은 20%, 공휴일은 30% 가산되며 중복 가산은 되지 않습니다.</p>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">04</span>계산 예시로 감 잡기</h2>
+    <div class="grid3">
+      <div class="icard">
+        <h3>3등급 · 방문요양 60분 20회</h3>
+        <div class="big">75,960원<small> / 월</small></div>
+        <p>급여비용 506,400원의 15%. 3등급 한도 1,528,200원 안에 들어 초과분이 없습니다.</p>
+      </div>
+      <div class="icard">
+        <h3>2등급 · 주야간보호 8~10시간 20일</h3>
+        <div class="big">193,770원<small> / 월</small></div>
+        <p>급여비용 1,291,800원. 8시간·15일 이상이라 한도가 10% 늘어 2,564,320원이 됩니다.</p>
+      </div>
+      <div class="icard">
+        <h3>4등급 · 방문요양 90분 20회 (40% 감경)</h3>
+        <div class="big">61,416원<small> / 월</small></div>
+        <p>급여비용 682,400원의 9%. 일반 15%였다면 102,360원입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">05</span>한도를 넘으면 어떻게 되나요</h2>
+    <p>재가급여는 <b>월 한도액 범위 안에서만</b> 본인부담률이 적용됩니다. 한도를 넘는 금액은 감경·면제와 관계없이 <b>전액 본인부담</b>입니다. 예를 들어 3등급(한도 1,528,200원)이 방문요양 120분을 40회 이용하면 급여비용은 1,737,200원이고, 한도를 넘는 209,000원은 그대로 본인이 냅니다.</p>
+    <div class="callout warn">
+      <div class="ct">자주 하는 오해</div>
+      <b>“감경받으면 한도도 늘어난다”는 사실이 아닙니다.</b> 감경은 본인부담률만 낮출 뿐 월 한도액은 그대로입니다. 한도를 넘는 금액은 60% 감경 대상자도 전액 부담합니다.
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="n">06</span>이용 전에 확인할 것</h2>
+    <ul>
+      <li><b>인지지원등급</b>은 일반 방문요양을 이용할 수 없고, 주야간보호·종일 방문요양·기타재가급여만 이용할 수 있습니다.</li>
+      <li><b>5등급</b>은 원칙적으로 인지활동형 방문요양과 종일 방문요양만 받을 수 있습니다. 주야간보호를 8시간 이상 이용한 날 전후로 1일 2회, 1회 2시간까지 예외가 있습니다.</li>
+      <li>방문요양 60분은 실제로 더 오래 돌봐도 60분 구간으로 산정되는 것이 아니라, 실제 제공시간에 맞는 구간으로 산정됩니다. 다만 가족인 요양보호사는 60분(예외 90분)만 인정됩니다.</li>
+      <li>같은 달에 방문목욕·방문간호·단기보호를 함께 이용하면 그 급여비용도 같은 월 한도에서 차감됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details open>
+      <summary>주야간보호 한도 증액은 자동으로 되나요?</summary>
+      <div class="ans">하루 8시간 이상을 월 15일 이상 이용하면 1·2등급은 월 한도액의 10%, 3~5등급은 20%가 추가 산정됩니다. 치매전담실을 월 15일(1일 8시간 이상) 이상 이용하면 50%까지 추가됩니다. 다만 실제 추가 산정은 기관이 공단에 청구하고 공단이 심사해 정해지므로, 이 계산기는 참고값입니다.</div>
+    </details>
+    <details>
+      <summary>방문요양을 하루에 두 번 받으면 어떻게 계산하나요?</summary>
+      <div class="ans">식사도움·외출 동행 등이 필요하면 가-1~가-6을 1일 3회까지 산정할 수 있습니다. 이때 방문 간격은 2시간 이상이어야 하고, 2시간 미만이면 두 방문을 합쳐 1회로 봅니다. 계산기의 ‘월 방문 횟수’에 실제 산정 횟수를 넣으면 됩니다.</div>
+    </details>
+    <details>
+      <summary>일요일이나 밤에 이용하면 얼마나 더 드나요?</summary>
+      <div class="ans">22시 이후 06시 이전은 급여비용의 30%, 일요일은 30%, 유급휴일·노동절은 50%가 가산됩니다. 가산은 중복되지 않습니다. 가산이 붙으면 본인부담과 한도 소진이 함께 늘어나므로, 이 계산기의 기본값(가산 없음)보다 실제 청구액이 커질 수 있습니다.</div>
+    </details>
+    <details>
+      <summary>식사재료비도 15%만 내면 되나요?</summary>
+      <div class="ans">아닙니다. 주야간보호에서 제공하는 식사재료비는 비급여라 전액 본인부담입니다. 기관마다 하루 3,000~7,000원 선으로 다르므로, 이용 전에 비급여 수가표를 확인해 이 계산 결과에 더해 보세요.</div>
+    </details>
+    <details>
+      <summary>이 금액이 실제 청구서와 다른 이유는요?</summary>
+      <div class="ans">이 계산기는 기본 수가만 사용합니다. 실제로는 가산, 원거리교통비, 같은 달 다른 재가급여와의 한도 합산, 기관별 비급여, 공단 심사 결과에 따라 달라집니다. 공단·지자체의 실제 결정과 다를 수 있는 참고용 계산입니다.</div>
+    </details>
+  </section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 계산기·가이드</h2>
+    <div class="rgrid">
+      <a class="rlink" href="reduction-check.html"><span class="rn">감</span><span><span class="rt">본인부담금 감경 대상 판별기</span><span class="rd">내 건강보험료로 60%·40% 감경인지 확인</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="welfare-equipment.html"><span class="rn">복</span><span><span class="rt">복지용구 연 160만 원 계산기</span><span class="rd">전동침대·휠체어·매트리스 본인부담</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="family-care-calc.html"><span class="rn">가</span><span><span class="rt">가족요양 수당·조건 계산기</span><span class="rd">60분 20일, 90분 예외 조건 확인</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="care-comparison.html"><span class="rn">비</span><span><span class="rt">요양원 vs 요양병원 vs 주야간보호</span><span class="rd">월 부담액과 장단점 비교</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="./"><span class="rn">요</span><span><span class="rt">요양원 비용 계산기</span><span class="rd">시설급여 본인부담·식대·침실료</span></span><span class="ra">→</span></a>
+      <a class="rlink" href="index.html#guides"><span class="rn">전</span><span><span class="rt">계산기·가이드 전체 보기</span><span class="rd">10개 페이지 한눈에</span></span><span class="ra">→</span></a>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <strong>출처 및 기준</strong>
+    <ul class="src">
+      <li>「장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시」 보건복지부고시 제2025-247호(2026.1.1. 시행)·제2026-189호(2026.10.1. 시행) 제13조·제18조·제19조·제20조·제31조</li>
+      <li>국민건강보험공단 「월 한도액 및 급여비용(2026.1.1. 기준)」 — <a href="https://www.longtermcare.or.kr/npbs/e/b/502/npeb502m01.web?menuId=npe0000002742" target="_blank" rel="noopener noreferrer">longtermcare.or.kr</a></li>
+      <li>「노인장기요양보험법」 제28조·제40조, 같은 법 시행규칙 제22조</li>
+    </ul>
+    <p class="disclaim">이 계산기는 공개된 고시 수가를 바탕으로 한 <b>참고용 추정치</b>이며, 공단·지자체·기관의 실제 청구액과 다를 수 있습니다. 비급여와 가산은 포함되지 않았습니다.</p>
+    <ul class="links">
+      <li><a href="./">요양원 비용 계산기</a></li>
+      <li><a href="index.html#guides">계산기·가이드 전체</a></li>
+      <li><a href="privacy.html">개인정보 처리방침</a></li>
+      <li><a href="sitemap.xml">사이트맵</a></li>
+    </ul>
+    <p style="margin:14px 0 0">© 2026 요양원 비용 계산기 · 운영 성민형 · 문의 <a href="mailto:alsgud1030@naver.com">alsgud1030@naver.com</a></p>
+  </footer>
+</main>
+
+<script src="assets/calc.js?v=2026-12-08d" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var Y = window.YC;
+  var state = { grade: '3', copay: 'normal', visit: '60', visitCount: 20, daycare: -1, daycareDays: 0, dementia: false };
+
+  function bindGroup(name, key, fn) {
+    document.querySelectorAll('[data-group="' + name + '"] .chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-v');
+        state[key] = (key === 'visit') ? v : (isNaN(Number(v)) ? v : Number(v));
+        document.querySelectorAll('[data-group="' + name + '"] .chip').forEach(function (b) {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        if (fn) fn();
+        paint();
+      });
+    });
+  }
+  bindGroup('grade', 'grade', function () {
+    var cog = String(state.grade) === 'cog';
+    document.getElementById('visitField').style.opacity = cog ? '.55' : '1';
+    document.getElementById('visitField').style.pointerEvents = cog ? 'none' : '';
+    document.getElementById('visitCount').disabled = cog;
+    document.getElementById('gradeNote').innerHTML = cog
+      ? '<b>인지지원등급은 일반 방문요양을 이용할 수 없습니다.</b> 주야간보호·종일 방문요양·기타재가급여만 가능합니다.'
+      : (String(state.grade) === '5'
+        ? '<b>5등급은 원칙적으로 인지활동형 방문요양·종일 방문요양만</b> 이용할 수 있습니다. 주야간보호 이용일 전후 예외가 있습니다.'
+        : '등급은 월 한도액을 정합니다. 3~5등급도 주야간보호는 이용할 수 있습니다.');
+  });
+  bindGroup('copay', 'copay');
+  bindGroup('visit', 'visit');
+  bindGroup('daycare', 'daycare');
+
+  document.querySelectorAll('[data-step]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-step');
+      var d = Number(btn.getAttribute('data-delta'));
+      var el = document.getElementById(id);
+      var max = id === 'visitCount' ? 93 : 31;
+      var v = Math.max(0, Math.min(max, (Number(el.value) || 0) + d));
+      el.value = v;
+      state[id] = v;
+      paint();
+    });
+  });
+  document.getElementById('visitCount').addEventListener('input', function (e) {
+    state.visitCount = Math.max(0, Math.min(93, Number(e.target.value) || 0));
+    paint();
+  });
+  document.getElementById('daycareDays').addEventListener('input', function (e) {
+    state.daycareDays = Math.max(0, Math.min(31, Number(e.target.value) || 0));
+    paint();
+  });
+  document.getElementById('dementia').addEventListener('change', function (e) {
+    state.dementia = e.target.checked;
+    paint();
+  });
+
+  function paint() {
+    var r = Y.homeCare({
+      grade: state.grade, copay: state.copay, visitMinutes: state.visit,
+      visitCount: String(state.grade) === 'cog' ? 0 : state.visitCount, daycareBand: state.daycare, daycareDays: state.daycareDays, dementia: state.dementia
+    });
+    var rows = [];
+    rows.push(row('방문요양 ' + r.visitLabel + ' × ' + r.visits + '회', Y.won(r.visitBenefit)));
+    if (r.daycareDays > 0) rows.push(row('주야간보호 ' + r.daycareDays + '일', Y.won(r.daycareBenefit)));
+    rows.push(row('<b>급여비용 합계</b>', Y.won(r.benefit)));
+    rows.push(row('월 한도액' + (r.extra > 0 ? ' (증액 포함)' : ''), Y.won(r.limit)));
+    if (r.excess > 0) rows.push(row('한도 초과분 (전액 본인부담)', Y.won(r.excess)));
+    rows.push(row('본인부담률', Y.pct(r.rate) + '%'));
+    rows.push(row('한도 내 본인부담', Y.won(r.coveredCopay)));
+    document.getElementById('resBody').innerHTML = rows.join('') +
+      '<div class="rrow sub"><span class="lb">공단 부담(한도 내)</span><span class="dot"></span><span class="vl">' + Y.won(r.govPay) + '</span></div>';
+    var totalEl = document.getElementById('resTotal');
+    if (!totalEl) {
+      totalEl = document.createElement('div');
+      totalEl.className = 'total';
+      totalEl.id = 'resTotal';
+      document.getElementById('res').insertBefore(totalEl, document.getElementById('res').querySelector('.usage'));
+    }
+    totalEl.innerHTML = '<div class="tl">보호자가 내는 돈 (월)</div><div class="tn">' + Y.won(r.copayTotal) + '</div><div class="ts">한도 초과분 포함 · 1년 약 ' + Y.won(r.annualCopay) + '</div>';
+    document.getElementById('res').classList.toggle('warn', r.excess > 0);
+    var u = Math.min(100, r.usage * 100);
+    document.getElementById('usageBar').style.width = u + '%';
+    document.getElementById('usageBar').className = r.usage > 1 ? 'over' : '';
+    document.getElementById('usageTxt').textContent = Math.round(r.usage * 100) + '%';
+    document.getElementById('resFoot').innerHTML = r.excess > 0
+      ? '<b>한도를 넘었습니다.</b> 초과분 ' + Y.won(r.excess) + '은 감경과 관계없이 전액 본인부담입니다.'
+      : '이용하지 않는 급여가 있다면 그만큼 여유가 생깁니다. 비급여·가산은 포함되지 않았습니다.';
+    document.getElementById('visitNote').innerHTML = r.visits > 0
+      ? '1회 ' + Y.won(r.visitFee) + ' × ' + r.visits + '회 = ' + Y.won(r.visitBenefit) + '. 1일 3회까지, 방문 간격 2시간 이상.'
+      : '방문요양을 이용하지 않는 경우 0회로 두세요.';
+  }
+  function row(label, value) {
+    return '<div class="rrow"><span class="lb">' + label + '</span><span class="dot"></span><span class="vl">' + value + '</span></div>';
+  }
+  paint();
+});
+</script>
+</body>
+</html>
